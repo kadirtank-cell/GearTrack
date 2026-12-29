@@ -991,3 +991,701 @@
         btn_edit: "Düzenle", btn_delete: "Sil", no_records: "Kayıt bulunamadı.", btn_print: "🖨️ Yazdır / PDF",
         th_status: "Durum", cal_today: "Bugün", lbl_phone: "Telefon", lbl_email: "E-posta Adresi", btn_save: "Kaydet", btn_clear: "Temizle",
         th_created: "
+	        th_created: "Kayıt Zamanı", th_actions: "İşlem", biz_settings: "İşletme Bilgileri (Sayfada ve Alındı Fişinde Görünür)",
+        lbl_biz_name: "İşletme Adı", lbl_biz_phone: "İşletme Telefonu", lbl_biz_email: "İşletme E-postası", lbl_biz_tax: "Vergi / Sicil No (isteğe bağlı)",
+        lbl_currency: "Para Birimi", lbl_biz_address: "Adres", btn_save_settings: "Ayarları Kaydet",
+        backup_title: "Demo Dışa Aktarım & Sıfırlama", btn_export_json: "⬇️ JSON Yedek İndir", btn_export_csv: "📊 Excel (CSV) İndir",
+        nav_dashboard: "Genel Durum", nav_calendar: "Müsaitlik Takvimi", nav_bookings: "Zimmet / Kiralama", nav_resources: "Envanter", nav_settings: "Ayarlar & Yedek",
+        sub_dashboard: "Filo durumu, zimmetler ve kiralama geliri", sub_calendar: "Ekipmanların tarihe göre müsaitlik durumu",
+        sub_bookings: "Zimmet, kiralama ve teslimat kayıtlarını yönetin", sub_resources: "Araç, ekipman, alet ve diğer envanteri yönetin", sub_settings: "İşletme bilgileri, şablonlar ve dışa aktarma",
+        btn_new_booking: "+ Yeni Zimmet / Kiralama", stat_today: "Bugün Aktif", stat_resources: "Envanter Kalemi",
+        stat_revenue: "Beklenen Kiralama Geliri", stat_balance: "Kalan Tahsilat", stat_overdue: "Geciken İadeler", stat_maintenance: "Bakımdakiler",
+        today_upcoming: "Aktif ve Yaklaşan Zimmetler", no_upcoming: "Aktif veya yaklaşan zimmet bulunmuyor.",
+        cal_hint: "Yeni zimmet eklemek için boş bir tarihe, düzenlemek için renkli kayda tıklayın.",
+        th_date: "Çıkış → Planlanan İade", th_unit: "Envanter Kalemi", th_customer: "Teslim Alan / Müşteri", th_km: "Detaylar / Notlar", th_amount: "Ücret",
+        th_contact: "İletişim", th_price_rem: "Ücret / Kalan", th_type: "Tür", th_name: "Ad", th_serial: "Araç / Ekipman Kimlik Bilgileri", th_current: "Mevcut KM / Durum", th_def_price: "Günlük Kiralama Ücreti",
+        form_new: "Yeni Zimmet / Kiralama / Teslimat", form_edit: "Zimmet / Kiralama Kaydını Düzenle",
+        lbl_resource: "Envanter Kalemi", lbl_customer: "Teslim Alan Kişi / Müşteri", lbl_date: "Çıkış Tarihi", lbl_end_date: "Planlanan İade Tarihi",
+        lbl_notes: "Notlar / Teslimat Detayları", lbl_km_out: "Çıkış KM", lbl_km_in: "Dönüş KM", lbl_price: "Kiralama Ücreti", lbl_paid: "Ücret / Alınan Depozito", lbl_note: "Dönüş KM / Notlar",
+        all_bookings: "Zimmet / Kiralama / Teslimat Kayıtları", ph_search: "Ad, telefon, e-posta, seri no veya not ara...",
+        opt_all_units: "Tüm Envanter", opt_all_status: "Tüm Durumlar", rem_lbl: "Kalan",
+        st_available: "Müsait", st_rented: "Kirada / Zimmette", st_returned: "İade Edildi", st_maintenance: "Bakımda", st_cancelled: "İptal",
+        res_heading: "Envanter / Ekipman & Araçlar", res_sub: "Araç filosu, ekipman, alet ve diğer envanter kalemlerini yönetin.",
+        t_vehicle: "Araç / Filo", t_equipment: "Ekipman / Cihaz", t_tool: "Alet / Makine", t_other: "Diğer",
+        lbl_name: "Ad", lbl_brand: "Marka", lbl_model: "Model", lbl_plate: "Plaka", lbl_registration_serial: "Ruhsat Seri No", lbl_chassis: "Şasi Numarası (VIN)",
+        lbl_equipment_name: "Ekipman Adı", lbl_tool_name: "Alet / Makine Adı", lbl_other_name: "Envanter Kalemi Adı", lbl_serial_number: "Seri Numarası", lbl_details: "Detaylar",
+        lbl_current_status: "Mevcut Durum", lbl_resource_vehicle: "Araç", lbl_resource_equipment: "Ekipman / Cihaz", lbl_resource_tool: "Alet / Makine", lbl_resource_other: "Diğer Envanter Kalemi",
+        rcp_asset_details: "Envanter Kalemi Bilgileri", ph_brand: "Örn. Ford / Canon", ph_vehicle_model: "Örn. Transit", ph_model: "Örn. EOS R6", ph_plate: "Örn. 34 ABC 123",
+        ph_registration_serial: "Ruhsat seri numarası", ph_chassis: "17 karakterli VIN", ph_serial: "Seri numarası", ph_item_name: "Envanter kaleminin adı", ph_details: "Türe özel detaylar",
+        ph_vehicle_status: "Örn. 42.500 km / Müsait", ph_status: "Örn. Müsait / Bakımda", lbl_current: "Mevcut KM / Durum", lbl_def_price: "Günlük Kiralama Ücreti",
+        btn_add_res: "+ Envantere Ekle", btn_update_res: "Envanter Kalemini Güncelle", defined_list: "Envanter Listesi",
+        btn_receipt: "🧾 Tutanak", tpl_title: "Hızlı Envanter Şablonları", tpl_desc: "Tek tıkla farklı sektör örnekleri arasında geçiş yapın.",
+        tpl_fleet: "🚚 Araç Filosu", tpl_studio: "📷 Kamera / Stüdyo Ekipmanları", tpl_service: "🛠️ Teknik Servis / Alet Envanteri",
+        rcp_sub: "Teslim / Zimmet & Kiralama Tutanağı", rcp_paid: "ÜCRET TAMAMEN ÖDENDİ", rcp_deposit: "DEPOZİTO ALINDI", rcp_unpaid: "ÖDEME BEKLİYOR",
+        rcp_cust: "Teslim Alan / Müşteri", rcp_unit: "Envanter Kalemi", rcp_slot: "Çıkış / Planlanan İade", rcp_price: "Kiralama Ücreti", rcp_paid_amt: "Ücret / Alınan Depozito", rcp_balance: "Kalan Bakiye",
+        msg_time_err: "Planlanan iade tarihi, çıkış tarihinden önce olamaz.", msg_conflict: "Tarih çakışması! Bu envanter kalemi aynı tarihlerde başka bir kayda atanmış:",
+        rcp_print: "PDF Olarak Kaydet / Tutanağı Yazdır"
+      }
+    };
+
+    const STORAGE_KEY = "geartrack_demo_v2";
+    const todayStr = new Date().toISOString().split("T")[0];
+    let currentView = "dashboard";
+
+    function addDays(offset) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return d.toISOString().split("T")[0];
+    }
+
+    function nowStamp() {
+      const d = new Date();
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
+    function createDemoSeed(lang = "en") {
+      return {
+        settings: {
+          bizName: "GearTrack Demo",
+          bizPhone: "+1 555 019 2040",
+          bizEmail: "demo@geartrack.local",
+          bizAddress: "42 Harbor Industrial Park, Suite 5",
+          bizTax: "DEMO-2026-01",
+          currency: "$",
+          lang
+        },
+        resources: [
+          { id: "r_van", type: "Vehicle", name: "Ford Transit Custom", brand: "Ford", model: "Transit Custom", licensePlate: "34 GT 104", registrationSerial: "RG-44019", chassisNumber: "WF0XXXTTGX1234567", serial: "34 GT 104", currentStatus: "42,500 km / Ready", price: 145 },
+          { id: "r_suv", type: "Vehicle", name: "Toyota Hilux 4x4", brand: "Toyota", model: "Hilux", licensePlate: "34 GT 208", registrationSerial: "RG-55210", chassisNumber: "MR0FR22G900987654", serial: "34 GT 208", currentStatus: "28,300 km / Ready", price: 170 },
+          { id: "r_cam", type: "Equipment", name: "Canon EOS C70 Kit", brand: "Canon", model: "EOS C70", serial: "CAM-70014", serialNumber: "CAM-70014", currentStatus: "Ready", price: 120 },
+          { id: "r_light", type: "Equipment", name: "Aputure 600D Pro", brand: "Aputure", model: "600D Pro", serial: "LGT-60009", serialNumber: "LGT-60009", currentStatus: "Maintenance", price: 75 },
+          { id: "r_gen", type: "Tool", name: "Honda Portable Generator", brand: "Honda", model: "EU22i", serial: "GEN-22105", serialNumber: "GEN-22105", currentStatus: "Ready", price: 85 }
+        ],
+        bookings: [
+          { id: "b_101", createdAt: nowStamp(), resourceId: "r_van", customer: "Atlas Production", phone: "+1 555 210 3344", email: "ops@atlasmedia.example", date: addDays(-1), endDate: addDays(3), odometerOut: 42500, odometerIn: "", price: 580, paid: 300, status: "Rented", note: "Stage equipment transport to dock 4." },
+          { id: "b_102", createdAt: nowStamp(), resourceId: "r_cam", customer: "Elena Novak", phone: "+1 555 480 9912", email: "elena@studio.example", date: addDays(-4), endDate: addDays(-1), odometerOut: "", odometerIn: "", price: 360, paid: 120, status: "Rented", note: "Includes RF 24-70mm lens + 2 batteries (Overdue demo)." },
+          { id: "b_103", createdAt: nowStamp(), resourceId: "r_suv", customer: "Northline Field Crew", phone: "+1 555 619 7721", email: "crew@northline.example", date: addDays(1), endDate: addDays(5), odometerOut: 28300, odometerIn: "", price: 680, paid: 680, status: "Rented", note: "Site survey trip." },
+          { id: "b_104", createdAt: nowStamp(), resourceId: "r_light", customer: "Internal Service", phone: "", email: "", date: todayStr, endDate: addDays(2), odometerOut: "", odometerIn: "", price: 0, paid: 0, status: "Maintenance", note: "Cooling fan inspection." },
+          { id: "b_105", createdAt: nowStamp(), resourceId: "r_gen", customer: "Marcus Bell", phone: "+1 555 832 1104", email: "marcus@events.example", date: addDays(-7), endDate: addDays(-5), odometerOut: "", odometerIn: "", price: 170, paid: 170, status: "Returned", note: "Returned clean with full tank." }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.settings && Array.isArray(parsed.resources) && parsed.resources.length > 0 && Array.isArray(parsed.bookings)) {
+            return parsed;
+          }
+        }
+      } catch (err) {}
+      const seed = createDemoSeed("en");
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(seed)); } catch (err) {}
+      return seed;
+    }
+
+    let state = loadState();
+    const t = k => (I18N[state.settings.lang || "en"] || I18N.en)[k] || I18N.en[k] || k;
+
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll(".nav-btn[data-view]").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === view);
+      });
+      document.querySelectorAll(".view").forEach(s => {
+        s.classList.toggle("active", s.id === "view-" + view);
+      });
+      updateHeaderTexts();
+      if (view === "calendar") renderCalendar();
+    }
+
+    function setLang(lang) {
+      state.settings.lang = lang;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+      applyLang();
+    }
+
+    function applyLang() {
+      const lang = state.settings.lang || "en";
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-placeholder]").forEach(el => { el.placeholder = t(el.dataset.placeholder); });
+      const fSearch = document.getElementById("fSearch");
+      if (fSearch) fSearch.placeholder = t("ph_search");
+      updateResourceFields();
+      updateHeaderTexts();
+      renderAll();
+    }
+
+    function updateHeaderTexts() {
+      const map = {
+        dashboard: ["nav_dashboard", "sub_dashboard"],
+        calendar: ["nav_calendar", "sub_calendar"],
+        bookings: ["nav_bookings", "sub_bookings"],
+        resources: ["nav_resources", "sub_resources"],
+        settings: ["nav_settings", "sub_settings"]
+      };
+      const pair = map[currentView] || map.dashboard;
+      document.getElementById("pageTitle").textContent = t(pair[0]);
+      document.getElementById("pageSub").textContent = t(pair[1]);
+      document.getElementById("bookingFormTitle").textContent = document.getElementById("editId").value ? t("form_edit") : t("form_new");
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+      renderAll();
+    }
+
+    function resetDemoData() {
+      const lang = state.settings.lang || "en";
+      state = createDemoSeed(lang);
+      saveState();
+      resetBookingForm();
+      resetResourceForm();
+      switchView("dashboard");
+    }
+
+    function updateResourceFields() {
+      const typeEl = document.getElementById("rType");
+      if (!typeEl) return;
+      const type = typeEl.value || "Vehicle";
+      document.querySelectorAll(".type-field").forEach(field => {
+        const types = field.dataset.resourceTypes.split(",");
+        const visible = types.includes(type);
+        field.style.display = visible ? "" : "none";
+        if (!visible) field.querySelectorAll("input").forEach(input => { input.required = false; });
+      });
+      const requiredByType = {
+        Vehicle: ["rBrand", "rModel", "rPlate", "rRegSerial", "rChassis"],
+        Equipment: ["rName", "rBrand", "rModel", "rSerial"],
+        Tool: ["rName"],
+        Other: ["rName"]
+      };
+      (requiredByType[type] || []).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.required = true;
+      });
+      const nameLabelKey = ({ Equipment: "lbl_equipment_name", Tool: "lbl_tool_name", Other: "lbl_other_name" })[type];
+      if (nameLabelKey) document.getElementById("rNameLabel").textContent = t(nameLabelKey);
+      document.getElementById("rCurrent").parentElement.querySelector("label").textContent = t(type === "Vehicle" ? "lbl_current" : "lbl_current_status");
+      document.getElementById("rCurrent").placeholder = t(type === "Vehicle" ? "ph_vehicle_status" : "ph_status");
+      document.getElementById("rModel").placeholder = t(type === "Vehicle" ? "ph_vehicle_model" : "ph_model");
+    }
+
+    function updateBookingFields() {
+      const resource = state.resources.find(r => r.id === document.getElementById("bResource").value);
+      const isVehicle = resource && resource.type === "Vehicle";
+      document.getElementById("bResourceLabel").textContent = t(({
+        Vehicle: "lbl_resource_vehicle", Equipment: "lbl_resource_equipment", Tool: "lbl_resource_tool", Other: "lbl_resource_other"
+      })[resource && resource.type] || "lbl_resource");
+      document.getElementById("bNoteLabel").textContent = t(isVehicle ? "lbl_note" : "lbl_notes");
+      document.getElementById("bOdometerOutField").style.display = isVehicle ? "" : "none";
+      document.getElementById("bOdometerInField").style.display = isVehicle ? "" : "none";
+      if (!isVehicle) {
+        document.getElementById("bOdometerOut").value = "";
+        document.getElementById("bOdometerIn").value = "";
+      }
+      const details = document.getElementById("selectedResourceDetails");
+      details.style.display = resource ? "block" : "none";
+      details.innerHTML = resource ? resourceDetailsMarkup(resource) : "";
+    }
+
+    function setBookingDefaultPrice() {
+      if (document.getElementById("editId").value) return;
+      const resource = state.resources.find(r => r.id === document.getElementById("bResource").value);
+      document.getElementById("bPrice").value = resource ? Number(resource.price || 0) : 0;
+    }
+
+    function openBookingForm(resId, date) {
+      switchView("bookings");
+      if (resId) {
+        resetBookingForm();
+        document.getElementById("bResource").value = resId;
+        const r = state.resources.find(x => x.id === resId);
+        if (r) document.getElementById("bPrice").value = r.price || 0;
+      }
+      if (date) {
+        document.getElementById("bDate").value = date;
+        document.getElementById("bEndDate").value = date;
+      }
+      updateBookingFields();
+      setBookingDefaultPrice();
+      document.getElementById("bookingFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("bCustomer").focus();
+    }
+
+    function shiftCal(days) {
+      const el = document.getElementById("calStart");
+      const d = new Date((el.value || todayStr) + "T12:00:00");
+      d.setDate(d.getDate() + days);
+      el.value = d.toISOString().split("T")[0];
+      renderCalendar();
+    }
+
+    function goCalToday() {
+      document.getElementById("calStart").value = todayStr;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const startVal = document.getElementById("calStart").value || todayStr;
+      const daysCount = Number(document.getElementById("calDays").value || 14);
+      const startDate = new Date(startVal + "T12:00:00");
+      const lang = state.settings.lang || "en";
+
+      const days = [];
+      for (let i = 0; i < daysCount; i++) {
+        const d = new Date(startDate);
+        d.setDate(d.getDate() + i);
+        days.push({
+          iso: d.toISOString().split("T")[0],
+          short: d.toLocaleDateString(lang, { day: "2-digit", month: "short" }),
+          wd: d.toLocaleDateString(lang, { weekday: "short" })
+        });
+      }
+
+      const activeBookings = state.bookings.filter(b => ["Rented", "Maintenance"].includes(b.status));
+      let html = `<table class="tape-table"><thead><tr><th class="tape-room">${escapeHTML(t("th_unit"))}</th>`;
+      days.forEach(d => {
+        html += `<th class="${d.iso === todayStr ? "is-today" : ""}">${escapeHTML(d.wd)}<br>${escapeHTML(d.short)}</th>`;
+      });
+      html += `</tr></thead><tbody>`;
+
+      state.resources.forEach(r => {
+        html += `<tr><td class="tape-room">${escapeHTML(r.name)}</td>`;
+        days.forEach(d => {
+          const hits = activeBookings.filter(b => b.resourceId === r.id && b.date <= d.iso && (b.endDate || b.date) >= d.iso);
+          if (hits.length) {
+            const pills = hits.map(h => {
+              const overdue = isOverdue(h);
+              const cls = overdue ? "b-overdue" : h.status === "Maintenance" ? "b-maintenance" : "busy-warn";
+              return `<div class="${cls}" style="font-size:10px; padding:2px 4px; margin:2px; border-radius:4px; cursor:pointer; text-align:left;"
+                title="${escapeHTML(h.customer + ' — ' + fmtRange(h))}"
+                onclick="event.stopPropagation(); editBooking(${inlineHandlerArg(h.id)})">
+                <strong>${escapeHTML(statusLabel(h.status))}</strong> ${escapeHTML(h.customer)}
+              </div>`;
+            }).join("");
+            html += `<td class="tape-cell" style="vertical-align:top; padding:2px;" onclick="openBookingForm(${inlineHandlerArg(r.id)},${inlineHandlerArg(d.iso)})">${pills}</td>`;
+          } else {
+            html += `<td class="tape-cell" title="${escapeHTML(r.name + ' — ' + d.iso)}" onclick="openBookingForm(${inlineHandlerArg(r.id)},${inlineHandlerArg(d.iso)})"></td>`;
+          }
+        });
+        html += `</tr>`;
+      });
+      html += `</tbody></table>`;
+      document.getElementById("tapeChart").innerHTML = html;
+    }
+
+    document.querySelectorAll(".type-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".type-card").forEach(c => c.classList.toggle("active", c === card));
+        document.getElementById("rType").value = card.dataset.type;
+        updateResourceFields();
+      });
+    });
+
+    const cur = () => state.settings.currency || "$";
+    const fmt = n => `${Number(n || 0).toLocaleString()} ${cur()}`;
+    const resName = id => (state.resources.find(r => r.id === id) || { name: "-" }).name;
+    const isItemInMaintenance = r => Boolean(r && /maintenance|bakım|ремонт|entretien|repair/i.test(r.currentStatus || ""));
+    const statusLabel = s => t(({ Available: "st_available", Rented: "st_rented", Returned: "st_returned", Maintenance: "st_maintenance", Cancelled: "st_cancelled" })[s] || "st_available");
+    const statusClass = s => ({ Available: "b-ok", Rented: "b-warn", Returned: "b-done", Maintenance: "b-maintenance", Cancelled: "b-cancel" })[s] || "b-ok";
+    const isOverdue = b => b.status === "Rented" && (b.endDate || b.date) < todayStr;
+    const fmtRange = b => {
+      const ed = b.endDate || b.date;
+      return ed && ed !== b.date ? `${b.date} → ${ed}` : b.date;
+    };
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&", "<": "<", ">": ">", "\"": """, "'": "'" }[char]));
+    const inlineHandlerArg = value => escapeHTML(JSON.stringify(String(value)));
+    const resourceTypeLabel = type => t(({ Vehicle: "t_vehicle", Equipment: "t_equipment", Tool: "t_tool", Other: "t_other" })[type] || "t_other");
+
+    function resourceDetailParts(resource) {
+      const parts = [];
+      if (resource.brand) parts.push(`${t("lbl_brand")}: ${resource.brand}`);
+      if (resource.model) parts.push(`${t("lbl_model")}: ${resource.model}`);
+      if (resource.type === "Vehicle") {
+        if (resource.licensePlate) parts.push(`${t("lbl_plate")}: ${resource.licensePlate}`);
+        if (resource.registrationSerial) parts.push(`${t("lbl_registration_serial")}: ${resource.registrationSerial}`);
+        if (resource.chassisNumber) parts.push(`${t("lbl_chassis")}: ${resource.chassisNumber}`);
+      } else {
+        if (resource.serialNumber || resource.serial) parts.push(`${t("lbl_serial_number")}: ${resource.serialNumber || resource.serial}`);
+        if (resource.type === "Other" && resource.details) parts.push(`${t("lbl_details")}: ${resource.details}`);
+      }
+      return parts;
+    }
+
+    function resourceIdentifierText(r) { return resourceDetailParts(r).join(" · ") || "-"; }
+    function resourceCellMarkup(r) {
+      if (!r) return "-";
+      return `<strong>${escapeHTML(r.name)}</strong><div style="color:var(--muted); font-size:11px;">${escapeHTML(resourceIdentifierText(r))}</div>`;
+    }
+    function resourceDetailsMarkup(r) {
+      if (!r) return "";
+      const currentLabel = r.type === "Vehicle" ? t("lbl_current") : t("lbl_current_status");
+      const current = r.currentStatus ? [`${currentLabel}: ${r.currentStatus}`] : [];
+      return `<strong>${escapeHTML(resourceTypeLabel(r.type))} — ${escapeHTML(r.name)}</strong><br>${[...resourceDetailParts(r), ...current].map(escapeHTML).join(" · ")}`;
+    }
+    const kmSummary = b => {
+      const r = state.resources.find(x => x.id === b.resourceId);
+      const parts = r && r.type === "Vehicle"
+        ? [b.odometerOut ? `${t("lbl_km_out")}: ${b.odometerOut}` : "", b.odometerIn ? `${t("lbl_km_in")}: ${b.odometerIn}` : ""]
+        : [];
+      if (b.note) parts.push(`${t(r && r.type === "Vehicle" ? "lbl_note" : "lbl_notes")}: ${b.note}`);
+      return parts.filter(Boolean).map(escapeHTML).join(" · ") || "-";
+    };
+
+    document.getElementById("calStart").addEventListener("change", renderCalendar);
+    document.getElementById("bDate").addEventListener("change", e => {
+      const endEl = document.getElementById("bEndDate");
+      if (!endEl.value || endEl.value < e.target.value) endEl.value = e.target.value;
+    });
+    document.getElementById("bResource").addEventListener("change", () => { updateBookingFields(); setBookingDefaultPrice(); });
+
+    document.getElementById("bookingForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = document.getElementById("editId").value;
+      const resourceId = document.getElementById("bResource").value;
+      const resource = state.resources.find(r => r.id === resourceId);
+      const date = document.getElementById("bDate").value;
+      const endDate = document.getElementById("bEndDate").value;
+      const status = document.getElementById("bStatus").value;
+      const alertEl = document.getElementById("conflictAlert");
+
+      if (!date || !endDate || endDate < date) {
+        alertEl.style.display = "block";
+        alertEl.textContent = t("msg_time_err");
+        return;
+      }
+      const conflict = state.bookings.find(b => b.id !== id && ["Rented", "Maintenance"].includes(b.status) && b.resourceId === resourceId && date <= (b.endDate || b.date) && endDate >= b.date);
+      if ((conflict && ["Rented", "Maintenance"].includes(status)) || (isItemInMaintenance(resource) && status === "Rented")) {
+        alertEl.style.display = "block";
+        alertEl.textContent = conflict ? `${t("msg_conflict")} ${resName(resourceId)} (${fmtRange(conflict)}, ${conflict.customer})` : `${t("st_maintenance")}: ${resName(resourceId)}`;
+        return;
+      }
+      alertEl.style.display = "none";
+
+      const existing = id ? state.bookings.find(b => b.id === id) : null;
+      const record = {
+        id: id || "b_" + Date.now(),
+        createdAt: existing && existing.createdAt ? existing.createdAt : nowStamp(),
+        resourceId,
+        customer: document.getElementById("bCustomer").value.trim(),
+        phone: document.getElementById("bPhone").value.trim(),
+        email: document.getElementById("bEmail").value.trim(),
+        date, endDate,
+        odometerOut: resource && resource.type === "Vehicle" ? document.getElementById("bOdometerOut").value : "",
+        odometerIn: resource && resource.type === "Vehicle" ? document.getElementById("bOdometerIn").value : "",
+        price: Number(document.getElementById("bPrice").value || 0),
+        paid: Number(document.getElementById("bPaid").value || 0),
+        status,
+        note: document.getElementById("bNote").value.trim()
+      };
+      state.bookings = id ? state.bookings.map(b => b.id === id ? record : b) : [record, ...state.bookings];
+      resetBookingForm();
+      saveState();
+    });
+
+    function editBooking(id) {
+      const b = state.bookings.find(x => x.id === id);
+      if (!b) return;
+      switchView("bookings");
+      document.getElementById("editId").value = b.id;
+      document.getElementById("bookingFormTitle").textContent = `${t("form_edit")}: ${b.customer}`;
+      document.getElementById("bResource").value = b.resourceId;
+      updateBookingFields();
+      document.getElementById("bCustomer").value = b.customer;
+      document.getElementById("bPhone").value = b.phone || "";
+      document.getElementById("bEmail").value = b.email || "";
+      document.getElementById("bDate").value = b.date;
+      document.getElementById("bEndDate").value = b.endDate || b.date;
+      document.getElementById("bOdometerOut").value = b.odometerOut || "";
+      document.getElementById("bOdometerIn").value = b.odometerIn || "";
+      document.getElementById("bPrice").value = b.price;
+      document.getElementById("bPaid").value = b.paid;
+      document.getElementById("bStatus").value = b.status;
+      document.getElementById("bNote").value = b.note || "";
+      const card = document.getElementById("bookingFormCard");
+      card.classList.add("editing-highlight");
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function deleteBooking(id) {
+      if (!confirm(t("msg_confirm_del"))) return;
+      state.bookings = state.bookings.filter(b => b.id !== id);
+      saveState();
+    }
+
+    function printReceipt(id) {
+      const b = state.bookings.find(x => x.id === id);
+      if (!b) return null;
+      const s = state.settings;
+      const r = state.resources.find(x => x.id === b.resourceId);
+      const total = Number(b.price || 0);
+      const paid = Number(b.paid || 0);
+      const balance = Math.max(0, total - paid);
+      const badgeText = total > 0 && paid >= total ? t("rcp_paid") : paid > 0 ? t("rcp_deposit") : t("rcp_unpaid");
+      const badgeBg = total > 0 && paid >= total ? "#16a34a" : paid > 0 ? "#d97706" : "#64748b";
+      const w = window.open("", "_blank", "width=720,height=760");
+      if (!w) { alert(t("msg_popup_blocked")); return null; }
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHTML(t("rcp_sub"))}</title>
+        <style>body{font-family:Arial,sans-serif;padding:32px;max-width:640px;margin:auto;color:#111}
+        .head{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:20px}
+        .badge{background:${badgeBg};color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:bold;height:fit-content}
+        table{width:100%;border-collapse:collapse}td{padding:9px 6px;border-bottom:1px solid #ddd;font-size:14px}
+        td.l{color:#555;width:42%}.tot{font-weight:bold;font-size:16px;border-top:2px solid #111}</style></head><body>
+        <div class="head"><div><h1 style="margin:0">${escapeHTML(s.bizName || "GearTrack")}</h1>
+        <div style="font-size:12px;color:#555">${escapeHTML(s.bizAddress || "")}</div>
+        <div style="font-size:13px;font-weight:bold;margin-top:6px">${escapeHTML(t("rcp_sub"))}</div></div>
+        <div class="badge">${escapeHTML(badgeText)}</div></div>
+        <table>
+          <tr><td class="l">${escapeHTML(t("rcp_no"))}</td><td>#${escapeHTML(b.id.slice(-6).toUpperCase())}</td></tr>
+          <tr><td class="l">${escapeHTML(t("rcp_cust"))}</td><td><strong>${escapeHTML(b.customer)}</strong></td></tr>
+          <tr><td class="l">${escapeHTML(t("rcp_unit"))}</td><td>${escapeHTML(resName(b.resourceId))}</td></tr>
+          <tr><td class="l">${escapeHTML(t("rcp_asset_details"))}</td><td>${r ? resourceDetailParts(r).map(escapeHTML).join("<br>") : "-"}</td></tr>
+          <tr><td class="l">${escapeHTML(t("rcp_slot"))}</td><td>${escapeHTML(fmtRange(b))}</td></tr>
+          <tr><td class="l">${escapeHTML(t("rcp_price"))}</td><td>${escapeHTML(fmt(total))}</td></tr>
+          <tr><td class="l">${escapeHTML(t("rcp_paid_amt"))}</td><td>${escapeHTML(fmt(paid))}</td></tr>
+          <tr class="tot"><td class="l" style="color:#111">${escapeHTML(t("rcp_balance"))}</td><td>${escapeHTML(fmt(balance))}</td></tr>
+        </table>
+        <div style="margin-top:24px;text-align:center"><button onclick="window.print()" style="padding:10px 18px;cursor:pointer">🖨️ ${escapeHTML(t("rcp_print"))}</button></div>
+      </body></html>`);
+      w.document.close();
+      return w;
+    }
+
+    function resetBookingForm() {
+      document.getElementById("bookingForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("bDate").value = todayStr;
+      document.getElementById("bEndDate").value = todayStr;
+      document.getElementById("bStatus").value = "Rented";
+      updateBookingFields();
+      setBookingDefaultPrice();
+      document.getElementById("bookingFormTitle").textContent = t("form_new");
+      document.getElementById("bookingFormCard").classList.remove("editing-highlight");
+      document.getElementById("conflictAlert").style.display = "none";
+    }
+
+    document.getElementById("resourceForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const editId = document.getElementById("rEditId").value;
+      const type = document.getElementById("rType").value;
+      const brand = document.getElementById("rBrand").value.trim();
+      const model = document.getElementById("rModel").value.trim();
+      const licensePlate = type === "Vehicle" ? document.getElementById("rPlate").value.trim() : "";
+      const serialNumber = type === "Vehicle" ? "" : document.getElementById("rSerial").value.trim();
+      const resource = {
+        id: editId || "r_" + Date.now(), type,
+        name: type === "Vehicle" ? `${brand} ${model}`.trim() : document.getElementById("rName").value.trim(),
+        brand, model, licensePlate,
+        registrationSerial: type === "Vehicle" ? document.getElementById("rRegSerial").value.trim() : "",
+        chassisNumber: type === "Vehicle" ? document.getElementById("rChassis").value.trim() : "",
+        serialNumber, serial: type === "Vehicle" ? licensePlate : serialNumber,
+        currentStatus: document.getElementById("rCurrent").value.trim(),
+        details: type === "Other" ? document.getElementById("rDetails").value.trim() : "",
+        price: Number(document.getElementById("rPrice").value || 0)
+      };
+      state.resources = editId ? state.resources.map(r => r.id === editId ? resource : r) : [...state.resources, resource];
+      resetResourceForm();
+      saveState();
+    });
+
+    function editResource(id) {
+      const r = state.resources.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById("rEditId").value = r.id;
+      document.getElementById("rType").value = r.type;
+      updateResourceFields();
+      document.getElementById("rName").value = r.name;
+      document.getElementById("rBrand").value = r.brand || "";
+      document.getElementById("rModel").value = r.model || "";
+      document.getElementById("rPlate").value = r.licensePlate || "";
+      document.getElementById("rRegSerial").value = r.registrationSerial || "";
+      document.getElementById("rChassis").value = r.chassisNumber || "";
+      document.getElementById("rSerial").value = r.serialNumber || "";
+      document.getElementById("rCurrent").value = r.currentStatus || "";
+      document.getElementById("rDetails").value = r.details || "";
+      document.getElementById("rPrice").value = Number(r.price || 0);
+      document.querySelectorAll(".type-card").forEach(c => c.classList.toggle("active", c.dataset.type === r.type));
+      document.getElementById("rSubmitButton").textContent = t("btn_update_res");
+      document.getElementById("resourceForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetResourceForm() {
+      document.getElementById("resourceForm").reset();
+      document.getElementById("rEditId").value = "";
+      document.querySelectorAll(".type-card").forEach(c => c.classList.toggle("active", c.dataset.type === "Vehicle"));
+      updateResourceFields();
+      document.getElementById("rSubmitButton").textContent = t("btn_add_res");
+    }
+
+    function deleteResource(id) {
+      if (!confirm(t("msg_confirm_del"))) return;
+      state.resources = state.resources.filter(r => r.id !== id);
+      saveState();
+    }
+
+    ["fSearch", "fResource", "fStatus"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", renderBookings);
+    });
+
+    function saveSettings() {
+      state.settings.bizName = document.getElementById("sBizName").value.trim() || "GearTrack Demo";
+      state.settings.bizPhone = document.getElementById("sBizPhone").value.trim();
+      state.settings.bizEmail = document.getElementById("sBizEmail").value.trim();
+      state.settings.bizTax = document.getElementById("sBizTax").value.trim();
+      state.settings.bizAddress = document.getElementById("sBizAddress").value.trim();
+      state.settings.currency = document.getElementById("sCurrency").value;
+      saveState();
+      alert(t("msg_settings_saved"));
+    }
+
+    function loadTemplate(type) {
+      if (type === "all") { resetDemoData(); return; }
+      if (type === "fleet") {
+        state.resources = [
+          { id: "fleet-van", type: "Vehicle", name: "Ford Transit", brand: "Ford", model: "Transit", licensePlate: "34 GT 001", registrationSerial: "RUH-001", chassisNumber: "VIN-TRANSIT-001", currentStatus: "42,500 km", price: 145 },
+          { id: "fleet-car", type: "Vehicle", name: "Toyota Corolla", brand: "Toyota", model: "Corolla", licensePlate: "34 GT 002", registrationSerial: "RUH-002", chassisNumber: "VIN-COROLLA-002", currentStatus: "28,300 km", price: 95 },
+          { id: "fleet-truck", type: "Vehicle", name: "Ford Cargo", brand: "Ford", model: "Cargo", licensePlate: "34 GT 003", registrationSerial: "RUH-003", chassisNumber: "VIN-CARGO-003", currentStatus: "Maintenance", price: 280 }
+        ];
+        state.bookings = [{ id: "fleet-b1", createdAt: nowStamp(), resourceId: "fleet-van", customer: "Demo Recipient", phone: "", email: "", date: todayStr, endDate: addDays(2), odometerOut: 42500, odometerIn: "", price: 290, paid: 100, status: "Rented", note: "" }];
+      } else if (type === "studio") {
+        state.resources = [
+          { id: "st-cam", type: "Equipment", name: "Cinema Camera", brand: "Canon", model: "C70", serial: "CAM-001", serialNumber: "CAM-001", currentStatus: "Ready", price: 120 },
+          { id: "st-lens", type: "Equipment", name: "Lens Kit", brand: "Canon", model: "RF 24-70mm", serial: "LENS-004", serialNumber: "LENS-004", currentStatus: "Ready", price: 55 },
+          { id: "st-light", type: "Equipment", name: "Studio Light Kit", brand: "Aputure", model: "600D", serial: "LIGHT-002", serialNumber: "LIGHT-002", currentStatus: "Ready", price: 75 }
+        ];
+        state.bookings = [{ id: "st-b1", createdAt: nowStamp(), resourceId: "st-cam", customer: "Horizon Films", phone: "", email: "", date: todayStr, endDate: addDays(3), odometerOut: "", odometerIn: "", price: 360, paid: 180, status: "Rented", note: "Commercial shoot" }];
+      } else {
+        state.resources = [
+          { id: "sv-tools", type: "Tool", name: "Diagnostic Tool Set", brand: "Bosch", model: "KTS 560", serial: "TOOL-015", serialNumber: "TOOL-015", currentStatus: "Ready", price: 90 },
+          { id: "sv-drill", type: "Tool", name: "Cordless Drill", brand: "Makita", model: "DDF484", serial: "TOOL-028", serialNumber: "TOOL-028", currentStatus: "Ready", price: 35 },
+          { id: "sv-gen", type: "Tool", name: "Portable Generator", brand: "Honda", model: "EU22i", serial: "MACH-003", serialNumber: "MACH-003", currentStatus: "Maintenance", price: 85 }
+        ];
+        state.bookings = [];
+      }
+      saveState();
+      switchView("calendar");
+    }
+
+    function exportJSON() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+      a.download = `geartrack-demo-${todayStr}.json`;
+      a.click();
+    }
+
+    function exportCSV() {
+      const rows = [["Record","ID","Type","Name","Brand","Model","Plate/Serial","Status","Price","Customer","Start","End"]];
+      state.resources.forEach(r => rows.push(["Inventory", r.id, r.type, r.name, r.brand || "", r.model || "", r.licensePlate || r.serialNumber || "", r.currentStatus || "", r.price || 0, "", "", ""]));
+      state.bookings.forEach(b => rows.push(["Assignment", b.id, "", resName(b.resourceId), "", "", "", statusLabel(b.status), b.price || 0, b.customer, b.date, b.endDate || b.date]));
+      const csv = rows.map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `geartrack-demo-${todayStr}.csv`;
+      a.click();
+    }
+
+    function renderAll() {
+      const s = state.settings;
+      const bizName = s.bizName || "GearTrack Demo";
+      document.getElementById("bizLabel").textContent = bizName;
+      document.getElementById("brandLetter").textContent = bizName.trim().charAt(0).toUpperCase() || "G";
+      document.getElementById("bizSubLabel").textContent = s.bizPhone || s.bizEmail || "Offline Inventory & Fleet";
+
+      document.getElementById("sBizName").value = s.bizName || "";
+      document.getElementById("sBizPhone").value = s.bizPhone || "";
+      document.getElementById("sBizEmail").value = s.bizEmail || "";
+      document.getElementById("sBizTax").value = s.bizTax || "";
+      document.getElementById("sBizAddress").value = s.bizAddress || "";
+      document.getElementById("sCurrency").value = s.currency || "$";
+
+      const bSel = document.getElementById("bResource");
+      const fSel = document.getElementById("fResource");
+      const prevB = bSel.value;
+      const prevF = fSel.value;
+      bSel.innerHTML = state.resources.map(r => `<option value="${escapeHTML(r.id)}">${escapeHTML(resourceTypeLabel(r.type))} — ${escapeHTML(r.name)}</option>`).join("");
+      if (state.resources.some(r => r.id === prevB)) bSel.value = prevB;
+      updateBookingFields();
+      fSel.innerHTML = `<option value="">${escapeHTML(t("opt_all_units"))}</option>` + state.resources.map(r => `<option value="${escapeHTML(r.id)}">${escapeHTML(r.name)}</option>`).join("");
+      fSel.value = prevF;
+
+      const active = state.bookings.filter(b => !["Cancelled", "Available"].includes(b.status));
+      const rev = active.reduce((sum, b) => sum + Number(b.price || 0), 0);
+      const paid = active.reduce((sum, b) => sum + Number(b.paid || 0), 0);
+      const maintenanceIds = new Set(state.resources.filter(isItemInMaintenance).map(r => r.id));
+      state.bookings.filter(b => b.status === "Maintenance").forEach(b => maintenanceIds.add(b.resourceId));
+
+      document.getElementById("statToday").textContent = active.filter(b => (["Rented", "Maintenance"].includes(b.status) && b.date <= todayStr && (b.endDate || b.date) >= todayStr) || isOverdue(b)).length;
+      document.getElementById("statResources").textContent = state.resources.length;
+      document.getElementById("statRevenue").textContent = fmt(rev);
+      document.getElementById("statBalance").textContent = fmt(Math.max(0, rev - paid));
+      document.getElementById("statOverdue").textContent = state.bookings.filter(isOverdue).length;
+      document.getElementById("statMaintenance").textContent = maintenanceIds.size;
+
+      const upcoming = state.bookings.filter(b => ["Rented", "Maintenance"].includes(b.status) && ((b.endDate || b.date) >= todayStr || isOverdue(b)))
+        .sort((a, b) => (a.endDate || a.date).localeCompare(b.endDate || b.date)).slice(0, 10);
+      document.getElementById("todayTable").innerHTML = upcoming.length
+        ? upcoming.map(b => `<tr>
+            <td>${isOverdue(b) ? `<span class="badge b-overdue">${escapeHTML(t("stat_overdue"))}</span> ` : ""}${escapeHTML(fmtRange(b))}</td>
+            <td>${resourceCellMarkup(state.resources.find(r => r.id === b.resourceId))}</td>
+            <td>${escapeHTML(b.customer)}</td><td>${kmSummary(b)}</td>
+            <td>${escapeHTML(fmt(b.price))}</td><td><span class="badge ${statusClass(b.status)}">${escapeHTML(statusLabel(b.status))}</span></td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="color:var(--muted);">${escapeHTML(t("no_upcoming"))}</td></tr>`;
+
+      document.getElementById("resourcesTable").innerHTML = state.resources.map(r => `<tr>
+        <td>${escapeHTML(resourceTypeLabel(r.type))}</td><td><strong>${escapeHTML(r.name)}</strong></td>
+        <td>${escapeHTML(resourceIdentifierText(r))}</td><td>${escapeHTML(r.currentStatus || "-")}</td><td>${escapeHTML(fmt(r.price))}</td>
+        <td class="no-print">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="editResource(${inlineHandlerArg(r.id)})">${escapeHTML(t("btn_edit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteResource(${inlineHandlerArg(r.id)})">${escapeHTML(t("btn_delete"))}</button>
+        </td>
+      </tr>`).join("");
+
+      renderBookings();
+      if (currentView === "calendar") renderCalendar();
+    }
+
+    function renderBookings() {
+      const q = document.getElementById("fSearch").value.toLowerCase();
+      const fr = document.getElementById("fResource").value;
+      const fs = document.getElementById("fStatus").value;
+      const list = state.bookings.filter(b => {
+        const r = state.resources.find(x => x.id === b.resourceId);
+        const text = [b.customer, b.phone, b.email, b.note, r && r.name, r && resourceDetailParts(r).join(" ")].filter(Boolean).join(" ").toLowerCase();
+        return (!fr || b.resourceId === fr) && (!fs || b.status === fs) && (!q || text.includes(q));
+      });
+      document.getElementById("bookingsTable").innerHTML = list.length
+        ? list.map(b => `<tr>
+            <td style="color:var(--muted); font-size:12px;">${escapeHTML(b.createdAt || "-")}</td>
+            <td>${isOverdue(b) ? `<span class="badge b-overdue">${escapeHTML(t("stat_overdue"))}</span> ` : ""}${escapeHTML(fmtRange(b))}</td>
+            <td>${resourceCellMarkup(state.resources.find(r => r.id === b.resourceId))}</td>
+            <td><strong>${escapeHTML(b.customer)}</strong></td>
+            <td><div>${escapeHTML(b.phone || "-")}</div><div style="color:var(--muted); font-size:11px;">${escapeHTML(b.email || "")}</div></td>
+            <td>${kmSummary(b)}</td>
+            <td>${escapeHTML(fmt(b.price))} <span style="color:var(--muted); font-size:11px;">(${escapeHTML(t("rem_lbl"))}: ${escapeHTML(fmt(Math.max(0, b.price - b.paid)))})</span></td>
+            <td><span class="badge ${statusClass(b.status)}">${escapeHTML(statusLabel(b.status))}</span></td>
+            <td class="no-print">
+              ${b.status !== "Cancelled" ? `<button type="button" class="btn btn-ok btn-sm" onclick="printReceipt(${inlineHandlerArg(b.id)})">${escapeHTML(t("btn_receipt"))}</button>` : ""}
+              <button type="button" class="btn btn-ghost btn-sm" onclick="editBooking(${inlineHandlerArg(b.id)})">${escapeHTML(t("btn_edit"))}</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteBooking(${inlineHandlerArg(b.id)})">${escapeHTML(t("btn_delete"))}</button>
+            </td>
+          </tr>`).join("")
+        : `<tr><td colspan="9" style="color:var(--muted);">${escapeHTML(t("no_records"))}</td></tr>`;
+    }
+
+    document.getElementById("bDate").value = todayStr;
+    document.getElementById("bEndDate").value = todayStr;
+    document.getElementById("calStart").value = todayStr;
+    applyLang();
+    setBookingDefaultPrice();
+  </script>
+</body>
+</html>
+
