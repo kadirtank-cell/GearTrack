@@ -1298,7 +1298,7 @@
       const ed = b.endDate || b.date;
       return ed && ed !== b.date ? `${b.date} → ${ed}` : b.date;
     };
-    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&", "<": "<", ">": ">", "\"": """, "'": "'" }[char]));
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&", "<": "<", ">": ">", "\"": "", "'": "'" }[char]));
     const inlineHandlerArg = value => escapeHTML(JSON.stringify(String(value)));
     const resourceTypeLabel = type => t(({ Vehicle: "t_vehicle", Equipment: "t_equipment", Tool: "t_tool", Other: "t_other" })[type] || "t_other");
 
