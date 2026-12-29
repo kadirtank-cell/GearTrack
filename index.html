@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GearTrack — Live Demo (Offline Inventory, Rental & Fleet Tracker)</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a23;
+      --panel-2: #1e2230;
+      --border: #2a2f42;
+      --text: #eef1f7;
+      --muted: #98a2b8;
+      --accent: #7c5cff;
+      --accent-hover: #6a48f5;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .demo-banner {
+      background: linear-gradient(90deg, rgba(124,92,255,0.22), rgba(255,122,69,0.16));
+      border-bottom: 1px solid rgba(124,92,255,0.45);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #eef1f7;
+    }
+    .demo-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .demo-pill {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .demo-banner-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .app-shell {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    aside {
+      width: 255px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .brand-badge {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #ff7a45);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16px; letter-spacing: 0.2px; line-height: 1.2; }
+    .brand span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; word-break: break-word; }
+
+    .lang-box {
+      display: flex;
+      gap: 4px;
+      padding: 0 4px 12px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-btn {
+      flex: 1;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 11px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.15s;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: var(--panel-2); color: var(--text); }
+    .nav-btn.active { background: rgba(124, 92, 255, 0.18); color: #fff; }
+
+    .side-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .dot {
+      display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--ok); margin-right: 5px;
+    }
+    .file-status-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 28px;
+      overflow-y: auto;
+      min-width: 0;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .topbar h2 { font-size: 22px; }
+    .topbar p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 10px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: #262b3d; }
+    .btn-ok { background: rgba(34,197,94,0.18); color: #6ee79a; border: 1px solid rgba(34,197,94,0.35); }
+    .btn-ok:hover { background: rgba(34,197,94,0.28); }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #ff8e8e; border: 1px solid rgba(239,68,68,0.35); }
+    .btn-danger:hover { background: rgba(239,68,68,0.3); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .stat .label { color: var(--muted); font-size: 12px; }
+    .stat .value { font-size: 24px; font-weight: 700; margin-top: 6px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card.editing-highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.25);
+    }
+    .card h3 { font-size: 15px; margin-bottom: 12px; }
+
+    .type-picker {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .type-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .type-card span { display: block; font-size: 22px; margin-bottom: 4px; }
+    .type-card:hover { border-color: var(--accent); color: var(--text); }
+    .type-card.active { background: rgba(124, 92, 255, 0.2); border-color: var(--accent); color: #fff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 60px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .cal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cal-controls input[type="date"] { width: auto; }
+    .cal-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .cal-legend span { display: flex; align-items: center; gap: 5px; }
+    .leg-box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    .tape-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .tape-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .tape-table th, .tape-table td {
+      border: 1px solid var(--border);
+      padding: 0;
+      text-align: center;
+      height: 36px;
+      min-width: 54px;
+    }
+    .tape-table thead th {
+      background: var(--panel-2);
+      padding: 6px 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .tape-table thead th.is-today {
+      background: rgba(124, 92, 255, 0.25);
+      color: #fff;
+    }
+    .tape-room {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--panel);
+      text-align: left !important;
+      padding: 0 12px !important;
+      min-width: 155px !important;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tape-cell { cursor: pointer; transition: background 0.12s; }
+    .tape-cell:hover { background: rgba(124, 92, 255, 0.15); }
+    .tape-cell.busy-warn { background: rgba(245, 158, 11, 0.28); color: #fde68a; }
+    .tape-cell.b-overdue { background: rgba(239, 68, 68, 0.38); color: #fecaca; }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .b-ok { background: rgba(34,197,94,0.16); color: #6ee79a; }
+    .b-warn { background: rgba(245,158,11,0.16); color: #fcd34d; }
+    .b-done { background: rgba(124,92,255,0.2); color: #c4b5fd; }
+    .b-cancel { background: rgba(239,68,68,0.16); color: #fca5a5; }
+    .b-maintenance { background: rgba(59,130,246,0.18); color: #93c5fd; }
+    .b-overdue { background: rgba(239,68,68,0.24); color: #ff8e8e; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .filters > * { flex: 1; min-width: 150px; }
+
+    .alert {
+      background: rgba(239,68,68,0.14);
+      border: 1px solid rgba(239,68,68,0.4);
+      color: #ffb4b4;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .selected-resource-details {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 0 12px;
+    }
+    .selected-resource-details strong { color: var(--text); }
+
+    @media (max-width: 820px) {
+      .app-shell { flex-direction: column; }
+      aside { width: 100%; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      .brand, .side-footer, .lang-box { display: none; }
+      main { padding: 16px; }
+    }
+
+    @media print {
+      .demo-banner, aside, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .stat { border: 1px solid #ccc; background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-banner no-print">
+    <div class="demo-banner-left">
+      <span class="demo-pill">LIVE DEMO</span>
+      <span data-i18n="demo_banner_text">Interactive GearTrack preview with sample data. Changes stay only in your browser.</span>
+    </div>
+    <div class="demo-banner-actions">
+      <a href="Manual.html" target="_blank" class="btn btn-ghost btn-sm">📖 Manual</a>
+      <a href="https://github.com/kadirtank-cell/GearTrack" target="_blank" class="btn btn-ghost btn-sm">GitHub</a>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="resetDemoData()" data-i18n="btn_reset_demo">↺ Reset Demo Data</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside>
+      <div class="brand">
+        <div class="brand-badge" id="brandLetter">G</div>
+        <div>
+          <h1 id="bizLabel">GearTrack</h1>
+          <span id="bizSubLabel">Offline Inventory & Fleet</span>
+        </div>
+      </div>
+
+      <div class="lang-box" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button type="button" class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+        <button type="button" class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+        <button type="button" class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+      </div>
+
+      <button type="button" class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">📊 <span data-i18n="nav_dashboard">Dashboard</span></button>
+      <button type="button" class="nav-btn" data-view="calendar" onclick="switchView('calendar')">🗓️ <span data-i18n="nav_calendar">Availability</span></button>
+      <button type="button" class="nav-btn" data-view="bookings" onclick="switchView('bookings')">📅 <span data-i18n="nav_bookings">Assignments / Rentals</span></button>
+      <button type="button" class="nav-btn" data-view="resources" onclick="switchView('resources')">🗂️ <span data-i18n="nav_resources">Inventory</span></button>
+      <button type="button" class="nav-btn" data-view="settings" onclick="switchView('settings')">⚙️ <span data-i18n="nav_settings">Settings & Backup</span></button>
+      <a class="nav-btn" href="Manual.html" target="_blank">📖 <span data-i18n="nav_manual">User Manual</span></a>
+
+      <div class="side-footer">
+        <div class="file-status-box">
+          <div><span class="dot"></span><span data-i18n="demo_mode_label">Demo Mode (Local Browser)</span></div>
+          <div style="margin-top:6px; font-size:10.5px; color:var(--muted);" data-i18n="demo_file_note">
+            Full version saves directly to a local .json file.
+          </div>
+        </div>
+        <div>100% Local / Offline Architecture</div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSub">Fleet status, assignments and rental revenue</p>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px;">
+          <button type="button" class="btn" onclick="openBookingForm()" data-i18n="btn_new_booking">+ New Assignment / Rental</button>
+          <button type="button" class="btn btn-ghost" onclick="window.print()" data-i18n="btn_print">🖨️ Print / PDF</button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="stats">
+          <div class="stat">
+            <div class="label" data-i18n="stat_today">Active Today</div>
+            <div class="value" id="statToday">0</div>
+          </div>
+          <div class="stat">
+            <div class="label" data-i18n="stat_resources">Inventory Items</div>
+            <div class="value" id="statResources">0</div>
+          </div>
+          <div class="stat">
+            <div class="label" data-i18n="stat_revenue">Expected Rental Revenue</div>
+            <div class="value" id="statRevenue">0 $</div>
+          </div>
+          <div class="stat">
+            <div class="label" data-i18n="stat_balance">Remaining Balance</div>
+            <div class="value" id="statBalance">0 $</div>
+          </div>
+          <div class="stat">
+            <div class="label" data-i18n="stat_overdue">Overdue Returns</div>
+            <div class="value" id="statOverdue">0</div>
+          </div>
+          <div class="stat">
+            <div class="label" data-i18n="stat_maintenance">In Maintenance</div>
+            <div class="value" id="statMaintenance">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="today_upcoming">Current & Upcoming Assignments</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_date">Checkout → Planned Return</th>
+                  <th data-i18n="th_unit">Inventory Item</th>
+                  <th data-i18n="th_customer">Recipient / Customer</th>
+                  <th data-i18n="th_km">Details / Notes</th>
+                  <th data-i18n="th_amount">Fee</th>
+                  <th data-i18n="th_status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="todayTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- AVAILABILITY / TAPE CHART -->
+      <section id="view-calendar" class="view">
+        <div class="card">
+          <div class="cal-controls no-print">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="shiftCal(-7)">◀ −7</button>
+            <input type="date" id="calStart" />
+            <button type="button" class="btn btn-ghost btn-sm" onclick="shiftCal(7)">+7 ▶</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="goCalToday()" data-i18n="cal_today">Today</button>
+            <select id="calDays" style="width:auto;" onchange="renderCalendar()">
+              <option value="14">14</option>
+              <option value="30">30</option>
+            </select>
+            <div class="cal-legend">
+              <span><i class="leg-box" style="background:rgba(245,158,11,0.45);"></i><span data-i18n="st_rented">Rented / Assigned</span></span>
+              <span><i class="leg-box" style="background:rgba(59,130,246,0.45);"></i><span data-i18n="st_maintenance">In Maintenance</span></span>
+              <span><i class="leg-box" style="background:rgba(34,197,94,0.45);"></i><span data-i18n="st_available">Available</span></span>
+              <span><i class="leg-box" style="background:rgba(239,68,68,0.55);"></i><span data-i18n="stat_overdue">Overdue Returns</span></span>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:10px;" data-i18n="cal_hint">
+            Click an empty date to create an assignment, or a colored block to edit it.
+          </p>
+          <div class="tape-wrap" id="tapeChart"></div>
+        </div>
+      </section>
+
+      <!-- BOOKINGS -->
+      <section id="view-bookings" class="view">
+        <div class="card no-print" id="bookingFormCard">
+          <h3 id="bookingFormTitle">New Assignment / Rental / Delivery</h3>
+          <div id="conflictAlert" class="alert"></div>
+          <form id="bookingForm">
+            <input type="hidden" id="editId" />
+            <div class="grid">
+              <div>
+                <label id="bResourceLabel" data-i18n="lbl_resource">Inventory Item</label>
+                <select id="bResource" required></select>
+              </div>
+              <div id="selectedResourceDetails" class="selected-resource-details" style="display:none;"></div>
+              <div>
+                <label data-i18n="lbl_customer">Recipient / Customer</label>
+                <input id="bCustomer" placeholder="e.g. John Doe" required />
+              </div>
+              <div>
+                <label data-i18n="lbl_phone">Phone</label>
+                <input id="bPhone" placeholder="+1 555 000 0000" />
+              </div>
+              <div>
+                <label data-i18n="lbl_email">Email Address</label>
+                <input type="email" id="bEmail" placeholder="name@example.com" />
+              </div>
+              <div>
+                <label id="bDateLabel" data-i18n="lbl_date">Checkout Date</label>
+                <input type="date" id="bDate" required />
+              </div>
+              <div id="bEndDateField">
+                <label data-i18n="lbl_end_date">Planned Return Date</label>
+                <input type="date" id="bEndDate" required />
+              </div>
+              <div id="bOdometerOutField">
+                <label data-i18n="lbl_km_out">Checkout KM</label>
+                <input type="number" id="bOdometerOut" min="0" step="1" />
+              </div>
+              <div id="bOdometerInField">
+                <label data-i18n="lbl_km_in">Return KM</label>
+                <input type="number" id="bOdometerIn" min="0" step="1" />
+              </div>
+              <div>
+                <label data-i18n="lbl_price">Rental Fee</label>
+                <input type="number" id="bPrice" min="0" step="0.01" value="0" />
+              </div>
+              <div>
+                <label data-i18n="lbl_paid">Fee / Deposit Paid</label>
+                <input type="number" id="bPaid" min="0" step="0.01" value="0" />
+              </div>
+              <div>
+                <label data-i18n="lbl_status">Status</label>
+                <select id="bStatus">
+                  <option value="Available" data-i18n="st_available">Available</option>
+                  <option value="Rented" data-i18n="st_rented" selected>Rented / Assigned</option>
+                  <option value="Returned" data-i18n="st_returned">Returned</option>
+                  <option value="Maintenance" data-i18n="st_maintenance">In Maintenance</option>
+                  <option value="Cancelled" data-i18n="st_cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <label id="bNoteLabel" data-i18n="lbl_note">Notes / Details</label>
+              <textarea id="bNote"></textarea>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:8px;">
+              <button type="submit" class="btn" data-i18n="btn_save">Save</button>
+              <button type="button" class="btn btn-ghost" onclick="resetBookingForm()" data-i18n="btn_clear">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="all_bookings">Assignments, Rentals & Deliveries</h3>
+          <div class="filters no-print">
+            <input id="fSearch" placeholder="Search name, phone, email, serial or notes..." />
+            <select id="fResource"></select>
+            <select id="fStatus">
+              <option value="" data-i18n="opt_all_status">All Statuses</option>
+              <option value="Available" data-i18n="st_available">Available</option>
+              <option value="Rented" data-i18n="st_rented">Rented / Assigned</option>
+              <option value="Returned" data-i18n="st_returned">Returned</option>
+              <option value="Maintenance" data-i18n="st_maintenance">In Maintenance</option>
+              <option value="Cancelled" data-i18n="st_cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_created">Created</th>
+                  <th data-i18n="th_date">Checkout → Planned Return</th>
+                  <th data-i18n="th_unit">Inventory Item</th>
+                  <th data-i18n="th_customer">Recipient / Customer</th>
+                  <th data-i18n="th_contact">Contact</th>
+                  <th data-i18n="th_km">Details / Notes</th>
+                  <th data-i18n="th_price_rem">Fee / Balance</th>
+                  <th data-i18n="th_status">Status</th>
+                  <th class="no-print" data-i18n="th_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEFINITIONS -->
+      <section id="view-resources" class="view">
+        <div class="card no-print">
+          <h3 data-i18n="res_heading">Inventory / Equipment & Vehicles</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" data-i18n="res_sub">
+            Manage fleet vehicles, equipment, tools and other inventory.
+          </p>
+
+          <div class="type-picker" id="typePicker">
+            <button type="button" class="type-card active" data-type="Vehicle"><span>🚚</span><div data-i18n="t_vehicle">Vehicle / Fleet</div></button>
+            <button type="button" class="type-card" data-type="Equipment"><span>📷</span><div data-i18n="t_equipment">Equipment / Device</div></button>
+            <button type="button" class="type-card" data-type="Tool"><span>🛠️</span><div data-i18n="t_tool">Tool / Machine</div></button>
+            <button type="button" class="type-card" data-type="Other"><span>📦</span><div data-i18n="t_other">Other</div></button>
+          </div>
+
+          <form id="resourceForm">
+            <input type="hidden" id="rEditId" />
+            <input type="hidden" id="rType" value="Vehicle" />
+            <div class="grid">
+              <div class="type-field" data-resource-types="Vehicle,Equipment,Tool,Other">
+                <label data-i18n="lbl_brand">Brand</label>
+                <input id="rBrand" data-placeholder="ph_brand" placeholder="e.g. Ford" />
+              </div>
+              <div class="type-field" data-resource-types="Vehicle,Equipment,Tool,Other">
+                <label data-i18n="lbl_model">Model</label>
+                <input id="rModel" data-placeholder="ph_vehicle_model" placeholder="e.g. Transit" />
+              </div>
+              <div class="type-field" data-resource-types="Vehicle">
+                <label data-i18n="lbl_plate">License Plate</label>
+                <input id="rPlate" data-placeholder="ph_plate" placeholder="e.g. 34 ABC 123" />
+              </div>
+              <div class="type-field" data-resource-types="Vehicle">
+                <label data-i18n="lbl_registration_serial">Registration Serial No</label>
+                <input id="rRegSerial" data-placeholder="ph_registration_serial" placeholder="Registration serial number" />
+              </div>
+              <div class="type-field" data-resource-types="Vehicle">
+                <label data-i18n="lbl_chassis">Chassis Number (VIN)</label>
+                <input id="rChassis" data-placeholder="ph_chassis" placeholder="17-character VIN" />
+              </div>
+              <div class="type-field" data-resource-types="Equipment,Tool,Other">
+                <label id="rNameLabel" data-i18n="lbl_name">Name</label>
+                <input id="rName" data-placeholder="ph_item_name" placeholder="Inventory item name" />
+              </div>
+              <div class="type-field" data-resource-types="Equipment,Tool,Other">
+                <label id="rSerialLabel" data-i18n="lbl_serial_number">Serial Number</label>
+                <input id="rSerial" data-placeholder="ph_serial" placeholder="Serial number" />
+              </div>
+              <div class="type-field" data-resource-types="Other">
+                <label data-i18n="lbl_details">Details</label>
+                <input id="rDetails" data-placeholder="ph_details" placeholder="Type-specific details" />
+              </div>
+              <div class="type-field" data-resource-types="Vehicle,Equipment,Tool,Other">
+                <label data-i18n="lbl_current">Current KM / Status</label>
+                <input id="rCurrent" data-placeholder="ph_vehicle_status" placeholder="e.g. 42,500 km / Ready" />
+              </div>
+              <div class="type-field" data-resource-types="Vehicle,Equipment,Tool,Other">
+                <label data-i18n="lbl_def_price">Daily Rental Fee</label>
+                <input type="number" id="rPrice" min="0" step="0.01" value="0" />
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <button type="submit" id="rSubmitButton" class="btn" data-i18n="btn_add_res">+ Add Inventory Item</button>
+              <button type="button" class="btn btn-ghost" onclick="resetResourceForm()" data-i18n="btn_clear">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="defined_list">Inventory List</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_type">Type</th>
+                  <th data-i18n="th_name">Name</th>
+                  <th data-i18n="th_serial">Vehicle / Item Identifiers</th>
+                  <th data-i18n="th_current">Current KM / Status</th>
+                  <th data-i18n="th_def_price">Daily Rental Fee</th>
+                  <th class="no-print" data-i18n="th_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="resourcesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view">
+        <div class="card">
+          <h3 data-i18n="tpl_title">Quick Inventory Templates</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;" data-i18n="tpl_desc">
+            Switch between sample industries with one click to test GearTrack.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-ghost" onclick="loadTemplate('all')" data-i18n="tpl_all">⭐ Mixed Fleet + Studio + Tools</button>
+            <button type="button" class="btn btn-ghost" onclick="loadTemplate('fleet')" data-i18n="tpl_fleet">🚚 Vehicle Fleet</button>
+            <button type="button" class="btn btn-ghost" onclick="loadTemplate('studio')" data-i18n="tpl_studio">📷 Camera / Studio Equipment</button>
+            <button type="button" class="btn btn-ghost" onclick="loadTemplate('service')" data-i18n="tpl_service">🛠️ Technical Service / Tool Inventory</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="biz_settings">Business Details (Shown on App & Receipts)</h3>
+          <div class="grid">
+            <div>
+              <label data-i18n="lbl_biz_name">Business Name</label>
+              <input id="sBizName" placeholder="e.g. GearTrack Fleet Services" />
+            </div>
+            <div>
+              <label data-i18n="lbl_biz_phone">Business Phone</label>
+              <input id="sBizPhone" placeholder="+90 555 000 0000" />
+            </div>
+            <div>
+              <label data-i18n="lbl_biz_email">Business Email</label>
+              <input id="sBizEmail" type="email" placeholder="info@business.com" />
+            </div>
+            <div>
+              <label data-i18n="lbl_biz_tax">Tax / Reg. No (optional)</label>
+              <input id="sBizTax" placeholder="e.g. 1234567890" />
+            </div>
+            <div>
+              <label data-i18n="lbl_currency">Currency</label>
+              <select id="sCurrency">
+                <option value="$">$ (USD)</option>
+                <option value="€">€ (EUR)</option>
+                <option value="£">£ (GBP)</option>
+                <option value="₺">₺ (TL)</option>
+                <option value="₽">₽ (RUB)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <label data-i18n="lbl_biz_address">Address</label>
+            <textarea id="sBizAddress" placeholder="Street, District, City"></textarea>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn" onclick="saveSettings()" data-i18n="btn_save_settings">Save Settings</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="backup_title">Demo Export & Reset</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn" onclick="exportJSON()" data-i18n="btn_export_json">⬇️ Download JSON Backup</button>
+            <button type="button" class="btn btn-ghost" onclick="exportCSV()" data-i18n="btn_export_csv">📊 Export CSV (Excel)</button>
+            <button type="button" class="btn btn-danger" onclick="resetDemoData()" data-i18n="btn_reset_demo">↺ Reset Demo Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        demo_banner_text: "Interactive GearTrack preview with sample data. Changes stay only in your browser.",
+        demo_mode_label: "Demo Mode (Local Browser)",
+        demo_file_note: "Full version saves directly to a local .json file.",
+        btn_reset_demo: "↺ Reset Demo Data",
+        tpl_all: "⭐ Mixed Fleet + Studio + Tools",
+        nav_manual: "User Manual",
+        msg_confirm_del: "Delete this record?", rcp_tax: "Tax ID",
+        email_greeting: "Hello,", rcp_no: "Receipt No", rcp_date: "Issue Date",
+        rcp_contact: "Phone / Email", lbl_status: "Status", email_payment_section: "PAYMENT SUMMARY",
+        email_signoff: "Kind regards,", msg_popup_blocked: "Allow pop-ups to print the receipt.", msg_settings_saved: "Settings saved.",
+        btn_edit: "Edit", btn_delete: "Delete",
+        no_records: "No records found.", nav_dashboard: "Dashboard",
+        btn_print: "🖨️ Print / PDF", th_status: "Status", cal_today: "Today",
+        lbl_phone: "Phone", lbl_email: "Email Address", btn_save: "Save",
+        btn_clear: "Clear", th_created: "Created", th_actions: "Actions",
+        biz_settings: "Business Details (Shown on App & Receipts)",
+        lbl_biz_name: "Business Name", lbl_biz_phone: "Business Phone", lbl_biz_email: "Business Email",
+        lbl_biz_tax: "Tax / Reg. No (optional)", lbl_currency: "Currency", lbl_biz_address: "Address",
+        btn_save_settings: "Save Settings", backup_title: "Demo Export & Reset", btn_export_json: "⬇️ Download JSON Backup",
+        btn_export_csv: "📊 Export CSV (Excel)",
+        nav_calendar: "Availability", nav_bookings: "Assignments / Rentals", nav_resources: "Inventory",
+        nav_settings: "Settings & Backup", sub_dashboard: "Fleet status, assignments and rental revenue", sub_calendar: "Equipment availability by date",
+        sub_bookings: "Create, edit and track assignments, rentals and deliveries", sub_resources: "Manage vehicles, equipment, tools and inventory", sub_settings: "Business details, templates and exports",
+        btn_new_booking: "+ New Assignment / Rental", stat_today: "Active Today", stat_resources: "Inventory Items",
+        stat_revenue: "Expected Rental Revenue", stat_balance: "Remaining Balance", stat_overdue: "Overdue Returns",
+        stat_maintenance: "In Maintenance", today_upcoming: "Current & Upcoming Assignments", no_upcoming: "No current or upcoming assignments.",
+        cal_hint: "Click an empty date to create an assignment, or a colored block to edit it.", th_date: "Checkout → Planned Return", th_unit: "Inventory Item",
+        th_customer: "Recipient / Customer", th_km: "Details / Notes", th_amount: "Fee",
+        th_contact: "Contact", th_price_rem: "Fee / Balance", th_type: "Type",
+        th_name: "Name", th_serial: "Vehicle / Item Identifiers", th_current: "Current KM / Status",
+        th_def_price: "Daily Rental Fee", form_new: "New Assignment / Rental / Delivery", form_edit: "Edit Assignment / Rental",
+        lbl_resource: "Inventory Item", lbl_customer: "Recipient / Customer", lbl_date: "Checkout Date",
+        lbl_end_date: "Planned Return Date", lbl_notes: "Notes / Delivery Details", lbl_km_out: "Checkout KM",
+        lbl_km_in: "Return KM", lbl_price: "Rental Fee", lbl_paid: "Fee / Deposit Paid",
+        lbl_note: "Return KM / Notes", all_bookings: "Assignments, Rentals & Deliveries", ph_search: "Search name, phone, email, serial or notes...",
+        opt_all_units: "All Inventory", opt_all_status: "All Statuses", rem_lbl: "Balance",
+        st_available: "Available", st_rented: "Rented / Assigned", st_returned: "Returned",
+        st_maintenance: "In Maintenance", st_cancelled: "Cancelled", res_heading: "Inventory / Equipment & Vehicles",
+        res_sub: "Manage fleet vehicles, equipment, tools and other inventory.", t_vehicle: "Vehicle / Fleet", t_equipment: "Equipment / Device",
+        t_tool: "Tool / Machine", t_other: "Other", lbl_name: "Name",
+        lbl_brand: "Brand", lbl_model: "Model", lbl_plate: "License Plate",
+        lbl_registration_serial: "Registration Serial No", lbl_chassis: "Chassis Number (VIN)", lbl_equipment_name: "Equipment Name",
+        lbl_tool_name: "Tool / Machine Name", lbl_other_name: "Item Name", lbl_serial_number: "Serial Number",
+        lbl_details: "Details", lbl_current_status: "Current Status", lbl_resource_vehicle: "Vehicle",
+        lbl_resource_equipment: "Equipment / Device", lbl_resource_tool: "Tool / Machine", lbl_resource_other: "Inventory Item",
+        rcp_asset_details: "Inventory Item Details", ph_brand: "e.g. Ford / Canon", ph_vehicle_model: "e.g. Transit",
+        ph_model: "e.g. EOS R6", ph_plate: "e.g. 34 ABC 123", ph_registration_serial: "Registration serial number",
+        ph_chassis: "17-character VIN", ph_serial: "Serial number", ph_item_name: "Inventory item name",
+        ph_details: "Type-specific details", ph_vehicle_status: "e.g. 42,500 km / Ready", ph_status: "e.g. Ready / Maintenance",
+        lbl_current: "Current KM / Status", lbl_def_price: "Daily Rental Fee", btn_add_res: "+ Add Inventory Item",
+        btn_update_res: "Update Inventory Item", defined_list: "Inventory List", btn_receipt: "🧾 Record",
+        tpl_title: "Quick Inventory Templates", tpl_desc: "Switch between sample industries with one click to test GearTrack.",
+        tpl_fleet: "🚚 Vehicle Fleet", tpl_studio: "📷 Camera / Studio Equipment", tpl_service: "🛠️ Technical Service / Tool Inventory",
+        rcp_sub: "Delivery / Assignment & Rental Record", rcp_paid: "PAID IN FULL", rcp_deposit: "DEPOSIT RECEIVED",
+        rcp_unpaid: "PAYMENT DUE", rcp_cust: "Recipient / Customer", rcp_unit: "Inventory Item",
+        rcp_slot: "Checkout / Planned Return", rcp_price: "Rental Fee",
+        rcp_paid_amt: "Fee / Deposit Paid", rcp_balance: "Remaining Balance",
+        msg_time_err: "Planned return date must be on or after checkout date.",
+        msg_conflict: "Date conflict! This inventory item is already assigned:", rcp_print: "Save PDF / Print Record"
+      },
+      fr: {
+        demo_banner_text: "Aperçu interactif GearTrack avec des données d'exemple. Les modifications restent dans votre navigateur.",
+        demo_mode_label: "Mode Démo (Navigateur)",
+        demo_file_note: "La version complète enregistre directement dans un fichier .json local.",
+        btn_reset_demo: "↺ Réinitialiser la démo",
+        tpl_all: "⭐ Parc + Studio + Outils",
+        nav_manual: "Manuel d'utilisation",
+        msg_confirm_del: "Supprimer cet enregistrement ?", rcp_paid: "PAYÉ", rcp_deposit: "ACOMPTE REÇU", rcp_unpaid: "EN ATTENTE", rcp_tax: "N° TVA",
+        msg_popup_blocked: "Autorisez les pop-ups pour imprimer le reçu.", msg_settings_saved: "Paramètres enregistrés.",
+        btn_edit: "Modifier", btn_delete: "Supprimer", no_records: "Aucun enregistrement.", nav_dashboard: "Tableau de bord",
+        btn_print: "🖨️ Imprimer / PDF", th_status: "Statut", cal_today: "Aujourd'hui",
+        lbl_phone: "Téléphone", lbl_email: "E-mail", btn_save: "Enregistrer", btn_clear: "Effacer", th_created: "Créé le", th_actions: "Actions",
+        biz_settings: "Infos entreprise", lbl_biz_name: "Nom de l'entreprise", lbl_biz_phone: "Téléphone", lbl_biz_email: "E-mail",
+        lbl_biz_tax: "N° TVA", lbl_currency: "Devise", lbl_biz_address: "Adresse", btn_save_settings: "Enregistrer",
+        backup_title: "Export & Réinitialisation", btn_export_json: "⬇️ Export JSON", btn_export_csv: "📊 Export CSV (Excel)",
+        nav_calendar: "Disponibilités", nav_bookings: "Affectations / Locations", nav_resources: "Inventaire", nav_settings: "Paramètres",
+        sub_dashboard: "État du parc, affectations et revenus locatifs", sub_calendar: "Disponibilité du matériel par date",
+        sub_bookings: "Créer et suivre affectations, locations et livraisons", sub_resources: "Gérer véhicules, matériel, outils et inventaire", sub_settings: "Entreprise, modèles et exports",
+        btn_new_booking: "+ Nouvelle affectation", stat_today: "Actifs aujourd'hui", stat_resources: "Articles",
+        stat_revenue: "Revenus prévus", stat_balance: "Solde restant", stat_overdue: "Retours en retard", stat_maintenance: "En maintenance",
+        today_upcoming: "Affectations en cours et à venir", no_upcoming: "Aucune affectation en cours ou à venir.",
+        cal_hint: "Cliquez sur une date libre pour créer une affectation ou sur un bloc coloré pour le modifier.",
+        th_date: "Départ → Retour", th_unit: "Article", th_customer: "Client", th_km: "Notes", th_amount: "Tarif",
+        th_contact: "Contact", th_price_rem: "Tarif / Solde", th_type: "Type", th_name: "Nom", th_serial: "Identifiants", th_current: "KM / État", th_def_price: "Tarif/jour",
+        form_new: "Nouvelle affectation / location", form_edit: "Modifier l'affectation",
+        lbl_resource: "Article", lbl_customer: "Client", lbl_date: "Départ", lbl_end_date: "Retour prévu", lbl_notes: "Notes", lbl_km_out: "KM départ", lbl_km_in: "KM retour",
+        lbl_price: "Tarif", lbl_paid: "Acompte", lbl_note: "Notes", all_bookings: "Affectations, locations & livraisons", ph_search: "Rechercher...",
+        opt_all_units: "Tout l'inventaire", opt_all_status: "Tous statuts", rem_lbl: "Solde",
+        st_available: "Disponible", st_rented: "Loué / Affecté", st_returned: "Retourné", st_maintenance: "En maintenance", st_cancelled: "Annulé",
+        res_heading: "Inventaire / Matériel & Véhicules", res_sub: "Gérez véhicules, matériel, outils et autres articles.",
+        t_vehicle: "Véhicule / Parc", t_equipment: "Matériel", t_tool: "Outil", t_other: "Autre",
+        lbl_name: "Nom", lbl_brand: "Marque", lbl_model: "Modèle", lbl_plate: "Immatriculation", lbl_registration_serial: "N° carte grise", lbl_chassis: "VIN",
+        lbl_equipment_name: "Nom du matériel", lbl_tool_name: "Nom de l'outil", lbl_other_name: "Nom", lbl_serial_number: "N° de série", lbl_details: "Détails",
+        lbl_current_status: "État actuel", lbl_resource_vehicle: "Véhicule", lbl_resource_equipment: "Matériel", lbl_resource_tool: "Outil", lbl_resource_other: "Article",
+        rcp_asset_details: "Détails de l'article", ph_brand: "ex. Ford", ph_vehicle_model: "ex. Transit", ph_model: "ex. EOS R6", ph_plate: "ex. AB-123-CD",
+        ph_registration_serial: "N° carte grise", ph_chassis: "VIN", ph_serial: "N° de série", ph_item_name: "Nom", ph_details: "Détails",
+        ph_vehicle_status: "42 500 km", ph_status: "Prêt", lbl_current: "KM / État", lbl_def_price: "Tarif journalier", btn_add_res: "+ Ajouter", btn_update_res: "Mettre à jour",
+        defined_list: "Inventaire", btn_receipt: "🧾 Procès-verbal",
+        tpl_title: "Modèles d'inventaire", tpl_desc: "Testez différents secteurs en un clic.",
+        tpl_fleet: "🚚 Parc automobile", tpl_studio: "📷 Matériel caméra / studio", tpl_service: "🛠️ Service technique / outils",
+        rcp_sub: "Procès-verbal de livraison / location", rcp_cust: "Client", rcp_unit: "Article", rcp_slot: "Période", rcp_price: "Tarif", rcp_paid_amt: "Versé", rcp_balance: "Solde",
+        msg_time_err: "Date de retour invalide.", msg_conflict: "Conflit de dates :", rcp_print: "PDF / Imprimer"
+      },
+      es: {
+        demo_banner_text: "Vista previa interactiva de GearTrack con datos de ejemplo. Los cambios se guardan solo en tu navegador.",
+        demo_mode_label: "Modo Demo (Navegador)",
+        demo_file_note: "La versión completa guarda directamente en un archivo .json local.",
+        btn_reset_demo: "↺ Restablecer Demo",
+        tpl_all: "⭐ Flota + Estudio + Herramientas",
+        nav_manual: "Manual de usuario",
+        msg_confirm_del: "¿Eliminar este registro?", rcp_paid: "PAGADO", rcp_deposit: "SEÑAL RECIBIDA", rcp_unpaid: "PENDIENTE",
+        msg_popup_blocked: "Permite ventanas emergentes para imprimir.", msg_settings_saved: "Ajustes guardados.",
+        btn_edit: "Editar", btn_delete: "Eliminar", no_records: "No hay registros.", nav_dashboard: "Panel",
+        btn_print: "🖨️ Imprimir / PDF", th_status: "Estado", cal_today: "Hoy", lbl_phone: "Teléfono", lbl_email: "Correo", btn_save: "Guardar", btn_clear: "Limpiar",
+        th_created: "Registrado", th_actions: "Acciones", biz_settings: "Datos del negocio", lbl_biz_name: "Nombre", lbl_biz_phone: "Teléfono", lbl_biz_email: "Correo",
+        lbl_biz_tax: "NIF", lbl_currency: "Moneda", lbl_biz_address: "Dirección", btn_save_settings: "Guardar", backup_title: "Exportar y Restablecer",
+        btn_export_json: "⬇️ Exportar JSON", btn_export_csv: "📊 Exportar CSV",
+        nav_calendar: "Disponibilidad", nav_bookings: "Asignaciones / Alquileres", nav_resources: "Inventario", nav_settings: "Ajustes",
+        sub_dashboard: "Estado de flota, asignaciones e ingresos", sub_calendar: "Disponibilidad por fecha",
+        sub_bookings: "Gestiona asignaciones, alquileres y entregas", sub_resources: "Vehículos, equipos y herramientas", sub_settings: "Empresa, plantillas y exportación",
+        btn_new_booking: "+ Nueva asignación", stat_today: "Activos hoy", stat_resources: "Artículos", stat_revenue: "Ingresos previstos", stat_balance: "Saldo pendiente",
+        stat_overdue: "Atrasadas", stat_maintenance: "En mantenimiento", today_upcoming: "Asignaciones actuales y próximas", no_upcoming: "No hay asignaciones.",
+        cal_hint: "Haz clic en una fecha libre para crear una asignación o en un bloque para editarla.",
+        th_date: "Salida → Devolución", th_unit: "Artículo", th_customer: "Cliente", th_km: "Notas", th_amount: "Tarifa", th_contact: "Contacto",
+        th_price_rem: "Tarifa / Saldo", th_type: "Tipo", th_name: "Nombre", th_serial: "Identificadores", th_current: "KM / Estado", th_def_price: "Tarifa/día",
+        form_new: "Nueva asignación / alquiler", form_edit: "Editar asignación", lbl_resource: "Artículo", lbl_customer: "Cliente", lbl_date: "Salida", lbl_end_date: "Devolución",
+        lbl_notes: "Notas", lbl_km_out: "KM salida", lbl_km_in: "KM retorno", lbl_price: "Tarifa", lbl_paid: "Pagado", lbl_note: "Notas",
+        all_bookings: "Asignaciones, alquileres y entregas", ph_search: "Buscar...", opt_all_units: "Todo", opt_all_status: "Todos", rem_lbl: "Saldo",
+        st_available: "Disponible", st_rented: "Alquilado / Asignado", st_returned: "Devuelto", st_maintenance: "En mantenimiento", st_cancelled: "Cancelado",
+        res_heading: "Inventario", res_sub: "Gestiona vehículos, equipos y herramientas.", t_vehicle: "Vehículo", t_equipment: "Equipo", t_tool: "Herramienta", t_other: "Otro",
+        lbl_name: "Nombre", lbl_brand: "Marca", lbl_model: "Modelo", lbl_plate: "Matrícula", lbl_registration_serial: "N.º serie", lbl_chassis: "VIN",
+        lbl_equipment_name: "Equipo", lbl_tool_name: "Herramienta", lbl_other_name: "Nombre", lbl_serial_number: "N.º serie", lbl_details: "Detalles",
+        lbl_current_status: "Estado", lbl_resource_vehicle: "Vehículo", lbl_resource_equipment: "Equipo", lbl_resource_tool: "Herramienta", lbl_resource_other: "Artículo",
+        rcp_asset_details: "Detalles", ph_brand: "Ford", ph_vehicle_model: "Transit", ph_model: "EOS R6", ph_plate: "1234 ABC", ph_registration_serial: "Serie", ph_chassis: "VIN",
+        ph_serial: "Serie", ph_item_name: "Nombre", ph_details: "Detalles", ph_vehicle_status: "42.500 km", ph_status: "Listo",
+        lbl_current: "KM / Estado", lbl_def_price: "Tarifa diaria", btn_add_res: "+ Añadir", btn_update_res: "Actualizar", defined_list: "Inventario",
+        btn_receipt: "🧾 Acta", tpl_title: "Plantillas", tpl_desc: "Cambia entre sectores de ejemplo en un clic.",
+        tpl_fleet: "🚚 Flota", tpl_studio: "📷 Estudio", tpl_service: "🛠️ Herramientas",
+        rcp_sub: "Acta de entrega / alquiler", rcp_cust: "Cliente", rcp_unit: "Artículo", rcp_slot: "Fechas", rcp_price: "Tarifa", rcp_paid_amt: "Pagado", rcp_balance: "Saldo",
+        msg_time_err: "Fecha inválida.", msg_conflict: "Conflicto:", rcp_print: "PDF / Imprimir"
+      },
+      ru: {
+        demo_banner_text: "Интерактивное демо GearTrack с тестовыми данными. Изменения сохраняются только в вашем браузере.",
+        demo_mode_label: "Демо-режим (Браузер)",
+        demo_file_note: "Полная версия сохраняет напрямую в локальный файл .json.",
+        btn_reset_demo: "↺ Сбросить демо",
+        tpl_all: "⭐ Автопарк + Студия + Инструменты",
+        nav_manual: "Руководство",
+        msg_confirm_del: "Удалить запись?", rcp_paid: "ОПЛАЧЕНО", rcp_deposit: "ПРЕДОПЛАТА", rcp_unpaid: "ОЖИДАЕТ ОПЛАТЫ",
+        msg_popup_blocked: "Разрешите всплывающие окна.", msg_settings_saved: "Сохранено.",
+        btn_edit: "Изменить", btn_delete: "Удалить", no_records: "Записей нет.", nav_dashboard: "Обзор",
+        btn_print: "🖨️ Печать / PDF", th_status: "Статус", cal_today: "Сегодня", lbl_phone: "Телефон", lbl_email: "Email", btn_save: "Сохранить", btn_clear: "Очистить",
+        th_created: "Создано", th_actions: "Действия", biz_settings: "Данные бизнеса", lbl_biz_name: "Название", lbl_biz_phone: "Телефон", lbl_biz_email: "Email",
+        lbl_biz_tax: "ИНН", lbl_currency: "Валюта", lbl_biz_address: "Адрес", btn_save_settings: "Сохранить", backup_title: "Экспорт и сброс",
+        btn_export_json: "⬇️ Скачать JSON", btn_export_csv: "📊 Экспорт CSV",
+        nav_calendar: "Доступность", nav_bookings: "Выдачи / Аренда", nav_resources: "Инвентарь", nav_settings: "Настройки",
+        sub_dashboard: "Состояние автопарка, выдачи и доход", sub_calendar: "Доступность по датам",
+        sub_bookings: "Выдачи, аренда и доставка", sub_resources: "Транспорт, оборудование и инструменты", sub_settings: "Компания, шаблоны и экспорт",
+        btn_new_booking: "+ Новая выдача", stat_today: "Активно сегодня", stat_resources: "Единиц", stat_revenue: "Доход", stat_balance: "Остаток",
+        stat_overdue: "Просрочено", stat_maintenance: "На обслуживании", today_upcoming: "Текущие и предстоящие выдачи", no_upcoming: "Нет выдач.",
+        cal_hint: "Нажмите свободную дату для создания выдачи или цветной блок для редактирования.",
+        th_date: "Выдача → Возврат", th_unit: "Позиция", th_customer: "Клиент", th_km: "Примечания", th_amount: "Ставка", th_contact: "Контакт",
+        th_price_rem: "Ставка / Остаток", th_type: "Тип", th_name: "Название", th_serial: "Номера", th_current: "КМ / Статус", th_def_price: "Ставка/день",
+        form_new: "Новая выдача / аренда", form_edit: "Изменить выдачу", lbl_resource: "Позиция", lbl_customer: "Клиент", lbl_date: "Выдача", lbl_end_date: "Возврат",
+        lbl_notes: "Примечания", lbl_km_out: "КМ при выдаче", lbl_km_in: "КМ при возврате", lbl_price: "Стоимость", lbl_paid: "Оплачено", lbl_note: "Примечания",
+        all_bookings: "Выдачи, аренда и доставка", ph_search: "Поиск...", opt_all_units: "Весь инвентарь", opt_all_status: "Все статусы", rem_lbl: "Остаток",
+        st_available: "Доступно", st_rented: "Арендовано / Выдано", st_returned: "Возвращено", st_maintenance: "На обслуживании", st_cancelled: "Отменено",
+        res_heading: "Инвентарь", res_sub: "Учет автопарка, оборудования и инструментов.", t_vehicle: "Транспорт", t_equipment: "Оборудование", t_tool: "Инструмент", t_other: "Другое",
+        lbl_name: "Название", lbl_brand: "Марка", lbl_model: "Модель", lbl_plate: "Госномер", lbl_registration_serial: "СТС", lbl_chassis: "VIN",
+        lbl_equipment_name: "Оборудование", lbl_tool_name: "Инструмент", lbl_other_name: "Название", lbl_serial_number: "Серийный номер", lbl_details: "Описание",
+        lbl_current_status: "Состояние", lbl_resource_vehicle: "Транспорт", lbl_resource_equipment: "Оборудование", lbl_resource_tool: "Инструмент", lbl_resource_other: "Позиция",
+        rcp_asset_details: "Данные", ph_brand: "Ford", ph_vehicle_model: "Transit", ph_model: "EOS R6", ph_plate: "А123ВС", ph_registration_serial: "СТС", ph_chassis: "VIN",
+        ph_serial: "Серийный номер", ph_item_name: "Название", ph_details: "Описание", ph_vehicle_status: "42 500 км", ph_status: "Готов",
+        lbl_current: "КМ / Состояние", lbl_def_price: "Ставка/день", btn_add_res: "+ Добавить", btn_update_res: "Обновить", defined_list: "Инвентарь",
+        btn_receipt: "🧾 Акт", tpl_title: "Шаблоны", tpl_desc: "Переключайтесь между примерами в один клик.",
+        tpl_fleet: "🚚 Автопарк", tpl_studio: "📷 Студия", tpl_service: "🛠️ Инструменты",
+        rcp_sub: "Акт передачи / аренды", rcp_cust: "Клиент", rcp_unit: "Позиция", rcp_slot: "Даты", rcp_price: "Стоимость", rcp_paid_amt: "Оплачено", rcp_balance: "Остаток",
+        msg_time_err: "Неверная дата.", msg_conflict: "Конфликт:", rcp_print: "PDF / Печать"
+      },
+      tr: {
+        demo_banner_text: "Örnek verilerle canlı GearTrack demosu. Yaptığınız değişiklikler yalnızca tarayıcınızda tutulur.",
+        demo_mode_label: "Demo Modu (Tarayıcı)",
+        demo_file_note: "Tam sürüm doğrudan bilgisayarınızdaki .json dosyasına kaydeder.",
+        btn_reset_demo: "↺ Demo Verilerini Sıfırla",
+        tpl_all: "⭐ Karma Filo + Stüdyo + Aletler",
+        nav_manual: "Kullanım Kılavuzu",
+        msg_confirm_del: "Bu kaydı silmek istediğinize emin misiniz?", rcp_tax: "Vergi No",
+        msg_popup_blocked: "Fişi PDF olarak kaydetmek için açılır pencerelere izin verin.", msg_settings_saved: "Ayarlar kaydedildi.",
+        btn_edit: "Düzenle", btn_delete: "Sil", no_records: "Kayıt bulunamadı.", btn_print: "🖨️ Yazdır / PDF",
+        th_status: "Durum", cal_today: "Bugün", lbl_phone: "Telefon", lbl_email: "E-posta Adresi", btn_save: "Kaydet", btn_clear: "Temizle",
+        th_created: "
