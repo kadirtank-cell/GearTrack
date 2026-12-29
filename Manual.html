@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1117" />
+  <title>GearTrack — Kullanım Kılavuzu</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a23;
+      --panel-2: #1e2230;
+      --border: #2a2f42;
+      --text: #eef1f7;
+      --muted: #98a2b8;
+      --accent: #7c5cff;
+      --accent-hover: #6a48f5;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    button, a { font: inherit; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px max(20px, calc((100% - 1100px) / 2));
+      background: rgba(15, 17, 23, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .top-actions, .languages { display: flex; align-items: center; gap: 7px; }
+    .button, .lang-btn {
+      min-height: 38px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel-2);
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .button:hover, .lang-btn:hover { border-color: var(--accent); }
+    .button.primary, .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .lang-btn { min-width: 42px; padding-inline: 8px; color: var(--muted); font-weight: 700; }
+    main { width: min(100% - 36px, 1100px); margin: 32px auto 60px; }
+    .hero {
+      margin-bottom: 22px;
+      padding: clamp(24px, 5vw, 46px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(124,92,255,.2), transparent 62%), var(--panel);
+    }
+    .eyebrow { color: #b7aaff; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 7px 0 8px; font-size: clamp(28px, 5vw, 42px); line-height: 1.15; }
+    .hero p, .card p { margin: 0; color: var(--muted); }
+    .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      scroll-margin-top: 85px;
+    }
+    .card h2 { margin: 0 0 9px; font-size: 19px; line-height: 1.3; }
+    .card p + p { margin-top: 10px; }
+    .card ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+    .card li + li { margin-top: 6px; }
+    .card strong { color: var(--text); }
+    .tip {
+      margin-top: 13px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      border-radius: 5px;
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .faq { display: grid; gap: 9px; margin-top: 10px; }
+    details { border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); }
+    summary { padding: 10px 12px; color: var(--text); font-weight: 650; cursor: pointer; }
+    details p { padding: 0 12px 12px; }
+    footer { padding: 22px 4px 0; color: var(--muted); font-size: 12px; text-align: center; }
+    #storageNotice { min-height: 1.3em; color: #fca5a5; font-size: 12px; text-align: center; }
+
+    @media (max-width: 760px) {
+      .topbar { position: static; flex-wrap: wrap; justify-content: center; padding: 12px; }
+      .top-actions { flex-wrap: wrap; justify-content: center; }
+      .guide-grid { grid-template-columns: 1fr; }
+      main { width: min(100% - 24px, 620px); margin-top: 16px; }
+    }
+    @media print {
+      :root { --bg: #fff; --panel: #fff; --panel-2: #f4f4f7; --border: #d6d6dc; --text: #111; --muted: #444; }
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .topbar, #storageNotice { display: none !important; }
+      main { width: 100%; margin: 0; }
+      .hero, .card { break-inside: avoid; box-shadow: none; }
+      .guide-grid { gap: 8px; }
+      .card { padding: 14px; }
+      details { break-inside: avoid; }
+      details:not([open]) > :not(summary) { display: block; }
+      summary { list-style: none; }
+      footer { color: #444; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-actions">
+      <a class="button" href="index.html" data-i18n="back">← GearTrack'e Dön</a>
+      <button class="button primary" type="button" onclick="window.print()" data-i18n="print">🖨️ Yazdır / PDF</button>
+    </div>
+    <nav class="languages" aria-label="Language">
+      <button class="lang-btn" type="button" data-lang="en">EN</button>
+      <button class="lang-btn" type="button" data-lang="fr">FR</button>
+      <button class="lang-btn" type="button" data-lang="es">ES</button>
+      <button class="lang-btn" type="button" data-lang="ru">RU</button>
+      <button class="lang-btn" type="button" data-lang="tr">TR</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow" data-i18n="eyebrow">Offline kullanım rehberi</div>
+      <h1 data-i18n="title">GearTrack Kullanım Kılavuzu</h1>
+      <p data-i18n="intro">Envanterinizi, araç filonuzu, zimmetleri ve kiralamaları internet bağlantısı olmadan yönetin.</p>
+    </section>
+    <div id="storageNotice" role="status" aria-live="polite"></div>
+    <div class="guide-grid">
+      <section class="card">
+        <h2 data-i18n="quickTitle">Hızlı Başlangıç</h2>
+        <p data-i18n="quickText">GearTrack'i başlatmak için index.html dosyasına çift tıklayın. Kurulum veya internet bağlantısı gerekmez.</p>
+        <ul>
+          <li data-i18n="quickBrowser">Varsayılan olarak kayıtlar, kullandığınız tarayıcının yerel hafızasında (localStorage) saklanır.</li>
+          <li data-i18n="quickFile">Daha taşınabilir bir kayıt için Ayarlar &amp; Yedek bölümünden yeni bir .json dosyası oluşturun veya mevcut dosyayı açın.</li>
+          <li data-i18n="quickAuto">Dosyaya erişim izni verdikten sonra değişiklikler bağlı .json dosyasına otomatik kaydedilir (Auto-Save).</li>
+        </ul>
+        <div class="tip" data-i18n="quickTip">Dosya bağlantısı için Chrome veya Edge gibi File System Access API destekleyen güncel bir masaüstü tarayıcı kullanın.</div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="inventoryTitle">Envanter / Ekipman &amp; Araç Ekleme</h2>
+        <p data-i18n="inventoryIntro">Envanter ekranında türü seçin; yalnızca o türe uygun alanları doldurun.</p>
+        <ul>
+          <li data-i18n="vehicleFields">Araç / Filo: marka, model, plaka, ruhsat seri numarası, şasi/VIN, mevcut KM/durum ve günlük ücret.</li>
+          <li data-i18n="equipmentFields">Ekipman / Cihaz: ekipman adı, marka, model, seri numarası, mevcut durum ve günlük ücret.</li>
+          <li data-i18n="otherTypes">Alet / Makine ve Diğer türlerinde kendi ad, seri/detay ve durum bilgilerini kullanın; kaydetmek için Envantere Ekle'ye basın.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="bookingTitle">Zimmet / Kiralama / Teslimat</h2>
+        <p data-i18n="bookingIntro">Yeni kayıt açın, envanter kalemini ve teslim alan kişiyi seçin; çıkış ve planlanan iade tarihlerini girin.</p>
+        <ul>
+          <li data-i18n="bookingConflict">Aynı kalem aynı tarihlerde ikinci kez kiralanamaz/zimmetlenemez; tarih çakışması kaydı engeller.</li>
+          <li data-i18n="bookingKm">Araç kayıtlarında çıkış ve dönüş KM alanları görünür. Ekipman ve diğer türlerde araç KM alanları gösterilmez.</li>
+          <li data-i18n="bookingPayment">Ücret ve alınan depozitoyu girin; durumu Müsait, Kirada/Zimmette, İade Edildi, Bakımda veya İptal olarak takip edin.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="calendarTitle">Müsaitlik Takvimi (Tape Chart)</h2>
+        <p data-i18n="calendarIntro">Takvim her envanter kalemini gün bazında gösterir. Görünümü 14 veya 30 gün olarak ayarlayabilirsiniz.</p>
+        <ul>
+          <li data-i18n="calendarEmpty">Boş bir tarihe tıklayarak o kalem ve gün için hızlıca atama/kiralama kaydı başlatın.</li>
+          <li data-i18n="calendarBlock">Renkli bir kayda tıklayarak mevcut zimmet veya kiralamayı açıp düzenleyin.</li>
+          <li data-i18n="calendarColors">Renk lejantı kirada/zimmette, bakımda, müsait ve geciken iade durumlarını ayırt eder.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="overdueTitle">Geciken İadeler &amp; Bakım Durumu</h2>
+        <p data-i18n="overdueText">Dashboard üzerindeki Geciken İadeler ve Bakımdakiler sayaçları takip edilmesi gereken kayıtları özetler.</p>
+        <ul>
+          <li data-i18n="overdueBadge">Planlanan iade tarihi geçmiş ve hâlâ kirada/zimmette olan kayıtlar kırmızı gecikme rozetiyle işaretlenir.</li>
+          <li data-i18n="maintenanceText">Envanterin Mevcut KM / Durum alanına bakım, servis veya arıza durumunu yazın; sayaç bu ifadeleri de algılar.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="receiptTitle">Tutanak (PDF) &amp; E-posta</h2>
+        <p data-i18n="receiptText">Zimmet/kiralama listesindeki Tutanak düğmesi Teslim / Zimmet &amp; Kiralama Tutanağı çıktısını açar.</p>
+        <ul>
+          <li data-i18n="receiptPrint">Yazdır penceresinde yazıcınızı seçin veya PDF olarak kaydedin.</li>
+          <li data-i18n="receiptEmail">E-posta düğmesi tutanağı yazdırmaya hazırlar ve müşterinin e-posta adresiyle e-posta uygulamanızda bir ileti taslağı açar.</li>
+          <li data-i18n="receiptPopup">Yazdırma veya e-posta için açılır pencerelere izin verin; e-posta gönderimi cihazınızdaki e-posta uygulamasında tamamlanır.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="backupTitle">Yedekleme &amp; Excel (CSV) Dışa Aktarma</h2>
+        <p data-i18n="backupText">Ayarlar &amp; Yedek ekranında verilerinizi JSON olarak dışa aktarabilir veya daha önce aldığınız JSON yedeğini geri yükleyebilirsiniz.</p>
+        <ul>
+          <li data-i18n="backupCsv">CSV dışa aktarımı envanter ve zimmet/kiralama kayıtlarını Excel uyumlu bir dosyaya yazar.</li>
+          <li data-i18n="backupTemplates">Hızlı başlangıç şablonları: Araç Filosu, Kamera/Stüdyo Ekipmanları ve Teknik Servis/Alet Envanteri.</li>
+          <li data-i18n="backupAdvice">Düzenli JSON yedeği alın. Tarayıcı hafızasını temizlemek o tarayıcıda saklanan verileri silebilir.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="faqTitle">Sık Sorulan Sorular (SSS)</h2>
+        <div class="faq">
+          <details>
+            <summary data-i18n="faqInternetQ">İnternet bağlantısı gerekir mi?</summary>
+            <p data-i18n="faqInternetA">Hayır. GearTrack ve bu kılavuz çevrimdışı çalışır; veriler cihazınızda tutulur.</p>
+          </details>
+          <details>
+            <summary data-i18n="faqFeeQ">Aylık ücret veya abonelik var mı?</summary>
+            <p data-i18n="faqFeeA">Hayır. Uygulama yerel HTML dosyası olarak çalışır; abonelik veya sunucu ücreti yoktur.</p>
+          </details>
+          <details>
+            <summary data-i18n="faqDataQ">Veriler nereye kaydolur?</summary>
+            <p data-i18n="faqDataA">Dosya bağlamadıysanız kullandığınız tarayıcının localStorage alanına kaydedilir. .json dosyasına bağladıysanız değişiklikler o dosyaya otomatik yazılır.</p>
+          </details>
+          <details>
+            <summary data-i18n="faqBrowserQ">Başka bir bilgisayarda verilerimi görebilir miyim?</summary>
+            <p data-i18n="faqBrowserA">Tarayıcı hafızası cihaza ve tarayıcıya özeldir. Verileri taşımak için JSON yedeği alın veya .json dosyanızı güvenli şekilde taşıyın.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+    <footer data-i18n="footer">GearTrack — Çevrimdışı Envanter, Kiralama ve Filo Takibi</footer>
+  </main>
+
+  <script>
+    const MANUAL_LANGUAGE_KEY = "geartrack_manual_lang_v1";
+    const TEXT = {
+      en: {
+        pageTitle: "GearTrack — User Manual", back: "← Back to GearTrack", print: "🖨️ Print / PDF",
+        eyebrow: "Offline user guide", title: "GearTrack User Manual", intro: "Manage inventory, vehicles, assignments and rentals without an internet connection.",
+        quickTitle: "Quick Start", quickText: "Double-click index.html to launch GearTrack. No installation or internet connection is required.",
+        quickBrowser: "By default, records are stored in the browser's local storage (localStorage).",
+        quickFile: "For a portable data file, open Settings & Backup and create a new .json file or open an existing one.",
+        quickAuto: "After granting file access, changes are automatically saved to the linked .json file (Auto-Save).",
+        quickTip: "For file linking, use a current desktop browser that supports the File System Access API, such as Chrome or Edge.",
+        inventoryTitle: "Add Inventory, Equipment & Vehicles", inventoryIntro: "Choose an item type on the Inventory screen; only fields relevant to that type appear.",
+        vehicleFields: "Vehicle / Fleet: brand, model, license plate, registration serial number, chassis/VIN, current mileage/status and daily fee.",
+        equipmentFields: "Equipment / Device: equipment name, brand, model, serial number, current status and daily fee.",
+        otherTypes: "For Tool / Machine and Other, enter the applicable name, serial/details and status, then choose Add Inventory Item.",
+        bookingTitle: "Assignments / Rentals / Deliveries", bookingIntro: "Create a record, select the inventory item and recipient, then enter checkout and planned return dates.",
+        bookingConflict: "The same item cannot be assigned or rented to two people for overlapping dates; a date conflict prevents saving.",
+        bookingKm: "Checkout and return mileage fields appear for vehicles only. Equipment and other item types do not show vehicle mileage fields.",
+        bookingPayment: "Enter the fee and deposit paid. Track status as Available, Rented/Assigned, Returned, In Maintenance or Cancelled.",
+        calendarTitle: "Availability Calendar (Tape Chart)", calendarIntro: "The chart shows each inventory item by day. Choose a 14- or 30-day view.",
+        calendarEmpty: "Click an empty date to quickly start an assignment or rental for that item and date.",
+        calendarBlock: "Click a colored block to open and edit an existing assignment or rental.",
+        calendarColors: "The legend distinguishes rented/assigned, maintenance, available and overdue-return states.",
+        overdueTitle: "Overdue Returns & Maintenance", overdueText: "The Dashboard's Overdue Returns and In Maintenance counters summarize records that need attention.",
+        overdueBadge: "Records still marked rented/assigned after their planned return date are highlighted with a red overdue badge.",
+        maintenanceText: "Enter a maintenance, service or fault note in an item's Current KM / Status field; the counter recognizes these terms.",
+        receiptTitle: "Record (PDF) & Email", receiptText: "Choose Record in the assignments/rentals list to open a Delivery / Assignment & Rental Record.",
+        receiptPrint: "In the print dialog, choose a printer or save the document as a PDF.",
+        receiptEmail: "The Email button prepares the record and opens a draft in your email app using the customer's email address.",
+        receiptPopup: "Allow pop-ups for printing or email; sending the email is completed in the email app on your device.",
+        backupTitle: "Backup & Excel (CSV) Export", backupText: "In Settings & Backup, export your data as JSON or restore a previously saved JSON backup.",
+        backupCsv: "CSV export writes inventory and assignment/rental records to an Excel-compatible file.",
+        backupTemplates: "Quick-start templates: Vehicle Fleet, Camera/Studio Equipment, and Technical Service/Tool Inventory.",
+        backupAdvice: "Make JSON backups regularly. Clearing browser storage can delete data saved in that browser.",
+        faqTitle: "Frequently Asked Questions", faqInternetQ: "Do I need internet access?", faqInternetA: "No. GearTrack and this manual work offline; your data stays on your device.",
+        faqFeeQ: "Is there a monthly fee or subscription?", faqFeeA: "No. The app runs as a local HTML file; there is no subscription or server fee.",
+        faqDataQ: "Where is my data saved?", faqDataA: "Without a linked file, it is saved in the current browser's localStorage. With a linked .json file, changes are automatically written to that file.",
+        faqBrowserQ: "Can I see my data on another computer?", faqBrowserA: "Browser storage is specific to a device and browser. Export a JSON backup or safely move your .json data file to transfer records.",
+        footer: "GearTrack — Offline Inventory, Rental & Fleet Tracker"
+      },
+      fr: {
+        pageTitle: "GearTrack — Guide d'utilisation", back: "← Retour à GearTrack", print: "🖨️ Imprimer / PDF",
+        eyebrow: "Guide hors ligne", title: "Guide d'utilisation GearTrack", intro: "Gérez votre inventaire, vos véhicules, affectations et locations sans connexion Internet.",
+        quickTitle: "Démarrage rapide", quickText: "Double-cliquez sur index.html pour lancer GearTrack. Aucune installation ni connexion Internet n'est nécessaire.",
+        quickBrowser: "Par défaut, les données sont enregistrées dans le stockage local du navigateur (localStorage).",
+        quickFile: "Pour un fichier portable, ouvrez Paramètres & Sauvegarde, puis créez un fichier .json ou ouvrez-en un existant.",
+        quickAuto: "Après avoir autorisé l'accès au fichier, les modifications sont enregistrées automatiquement dans le fichier .json lié.",
+        quickTip: "Pour lier un fichier, utilisez un navigateur de bureau récent compatible avec l'API File System Access, comme Chrome ou Edge.",
+        inventoryTitle: "Ajouter un inventaire, du matériel et des véhicules", inventoryIntro: "Choisissez un type dans l'écran Inventaire ; seuls les champs correspondants s'affichent.",
+        vehicleFields: "Véhicule / Parc : marque, modèle, immatriculation, numéro de série du certificat, châssis/VIN, kilométrage/état et tarif journalier.",
+        equipmentFields: "Matériel / Appareil : nom du matériel, marque, modèle, numéro de série, état actuel et tarif journalier.",
+        otherTypes: "Pour Outil / Machine et Autre, saisissez le nom, le numéro/détail et l'état utiles, puis cliquez sur Ajouter à l'inventaire.",
+        bookingTitle: "Affectations / Locations / Livraisons", bookingIntro: "Créez une fiche, choisissez l'article et le bénéficiaire, puis saisissez les dates de départ et de retour prévues.",
+        bookingConflict: "Un même article ne peut pas être affecté ou loué à deux personnes sur des périodes qui se chevauchent ; le conflit bloque l'enregistrement.",
+        bookingKm: "Les champs de kilométrage au départ et au retour sont réservés aux véhicules. Ils ne s'affichent pas pour le matériel.",
+        bookingPayment: "Saisissez le tarif et l'acompte reçu. Suivez l'état : Disponible, Loué/Affecté, Retourné, En maintenance ou Annulé.",
+        calendarTitle: "Calendrier des disponibilités (Tape Chart)", calendarIntro: "La grille affiche chaque article par jour. Choisissez une période de 14 ou 30 jours.",
+        calendarEmpty: "Cliquez sur une date libre pour démarrer rapidement une affectation ou une location pour cet article.",
+        calendarBlock: "Cliquez sur un bloc coloré pour ouvrir et modifier une affectation ou location existante.",
+        calendarColors: "La légende distingue les états loué/affecté, maintenance, disponible et retour en retard.",
+        overdueTitle: "Retours en retard et maintenance", overdueText: "Les compteurs Retours en retard et En maintenance du tableau de bord signalent les éléments à suivre.",
+        overdueBadge: "Les fiches toujours louées/affectées après la date de retour prévue portent un badge rouge de retard.",
+        maintenanceText: "Indiquez une maintenance, une réparation ou une panne dans le champ État actuel ; le compteur reconnaît ces termes.",
+        receiptTitle: "Procès-verbal (PDF) et e-mail", receiptText: "Dans la liste des affectations/locations, cliquez sur Procès-verbal pour ouvrir le document de livraison, d'affectation et de location.",
+        receiptPrint: "Dans la fenêtre d'impression, choisissez une imprimante ou enregistrez le document au format PDF.",
+        receiptEmail: "Le bouton E-mail prépare le document et ouvre un brouillon dans votre application de messagerie avec l'adresse du client.",
+        receiptPopup: "Autorisez les fenêtres pop-up pour imprimer ou préparer l'e-mail ; l'envoi s'effectue dans votre application de messagerie.",
+        backupTitle: "Sauvegarde et export Excel (CSV)", backupText: "Dans Paramètres & Sauvegarde, exportez vos données en JSON ou restaurez une sauvegarde JSON existante.",
+        backupCsv: "L'export CSV regroupe l'inventaire et les affectations/locations dans un fichier compatible avec Excel.",
+        backupTemplates: "Modèles de démarrage : Parc automobile, matériel caméra/studio et inventaire de service technique/outils.",
+        backupAdvice: "Effectuez régulièrement une sauvegarde JSON. Effacer le stockage du navigateur peut supprimer les données qui y sont enregistrées.",
+        faqTitle: "Questions fréquentes", faqInternetQ: "Une connexion Internet est-elle nécessaire ?", faqInternetA: "Non. GearTrack et ce guide fonctionnent hors ligne ; vos données restent sur votre appareil.",
+        faqFeeQ: "Y a-t-il un abonnement ou des frais mensuels ?", faqFeeA: "Non. L'application fonctionne comme un fichier HTML local, sans abonnement ni frais de serveur.",
+        faqDataQ: "Où sont enregistrées mes données ?", faqDataA: "Sans fichier lié, elles sont dans le localStorage du navigateur actuel. Avec un fichier .json lié, les modifications y sont enregistrées automatiquement.",
+        faqBrowserQ: "Puis-je consulter mes données sur un autre ordinateur ?", faqBrowserA: "Le stockage du navigateur est propre à l'appareil et au navigateur. Exportez une sauvegarde JSON ou transférez votre fichier .json en toute sécurité.",
+        footer: "GearTrack — Gestion hors ligne de l'inventaire, des locations et du parc"
+      },
+      es: {
+        pageTitle: "GearTrack — Manual de usuario", back: "← Volver a GearTrack", print: "🖨️ Imprimir / PDF",
+        eyebrow: "Guía de uso sin conexión", title: "Manual de usuario de GearTrack", intro: "Gestiona inventario, vehículos, asignaciones y alquileres sin conexión a Internet.",
+        quickTitle: "Inicio rápido", quickText: "Haz doble clic en index.html para iniciar GearTrack. No requiere instalación ni conexión a Internet.",
+        quickBrowser: "De forma predeterminada, los registros se guardan en el almacenamiento local del navegador (localStorage).",
+        quickFile: "Para usar un archivo de datos portátil, abre Ajustes y copia de seguridad y crea un archivo .json o abre uno existente.",
+        quickAuto: "Después de conceder acceso al archivo, los cambios se guardan automáticamente en el archivo .json vinculado.",
+        quickTip: "Para vincular archivos, utiliza un navegador de escritorio actualizado compatible con File System Access API, como Chrome o Edge.",
+        inventoryTitle: "Añadir inventario, equipos y vehículos", inventoryIntro: "Elige un tipo en la pantalla Inventario; solo aparecerán los campos correspondientes.",
+        vehicleFields: "Vehículo / Flota: marca, modelo, matrícula, serie del permiso, chasis/VIN, kilometraje/estado actual y tarifa diaria.",
+        equipmentFields: "Equipo / Dispositivo: nombre del equipo, marca, modelo, número de serie, estado actual y tarifa diaria.",
+        otherTypes: "Para Herramienta / Máquina y Otros, introduce el nombre, número/detalles y estado necesarios; después pulsa Añadir al inventario.",
+        bookingTitle: "Asignaciones / Alquileres / Entregas", bookingIntro: "Crea un registro, elige el artículo y el destinatario, e indica las fechas de salida y devolución prevista.",
+        bookingConflict: "No se puede asignar o alquilar el mismo artículo a dos personas en fechas coincidentes; el conflicto impide guardar.",
+        bookingKm: "Los campos de kilometraje de salida y devolución solo aparecen para vehículos. No se muestran para equipos ni otros tipos.",
+        bookingPayment: "Indica la tarifa y el depósito recibido. Controla el estado: Disponible, Alquilado/Asignado, Devuelto, En mantenimiento o Cancelado.",
+        calendarTitle: "Calendario de disponibilidad (Tape Chart)", calendarIntro: "La cuadrícula muestra cada artículo por día. Puedes elegir una vista de 14 o 30 días.",
+        calendarEmpty: "Haz clic en una fecha vacía para iniciar rápidamente una asignación o alquiler para ese artículo.",
+        calendarBlock: "Haz clic en un bloque de color para abrir y editar una asignación o alquiler existente.",
+        calendarColors: "La leyenda diferencia los estados alquilado/asignado, mantenimiento, disponible y devolución atrasada.",
+        overdueTitle: "Devoluciones atrasadas y mantenimiento", overdueText: "Los contadores Devoluciones atrasadas y En mantenimiento del panel resumen los asuntos pendientes.",
+        overdueBadge: "Los registros que siguen alquilados/asignados después de la fecha prevista se marcan con una insignia roja de retraso.",
+        maintenanceText: "Escribe mantenimiento, servicio o avería en el campo Estado actual del artículo; el contador reconoce estos términos.",
+        receiptTitle: "Acta (PDF) y correo electrónico", receiptText: "Pulsa Acta en la lista de asignaciones/alquileres para abrir el documento de entrega, asignación y alquiler.",
+        receiptPrint: "En el diálogo de impresión, elige una impresora o guarda el documento como PDF.",
+        receiptEmail: "El botón Correo prepara el documento y abre un borrador en tu aplicación de correo con la dirección del cliente.",
+        receiptPopup: "Permite las ventanas emergentes para imprimir o preparar el correo; el envío se completa en tu aplicación de correo.",
+        backupTitle: "Copia de seguridad y exportación Excel (CSV)", backupText: "En Ajustes y copia de seguridad puedes exportar los datos a JSON o restaurar una copia JSON anterior.",
+        backupCsv: "La exportación CSV guarda el inventario y los registros de asignaciones/alquileres en un archivo compatible con Excel.",
+        backupTemplates: "Plantillas iniciales: Flota de vehículos, equipos de cámara/estudio e inventario de servicio técnico/herramientas.",
+        backupAdvice: "Haz copias JSON con regularidad. Borrar el almacenamiento del navegador puede eliminar los datos guardados allí.",
+        faqTitle: "Preguntas frecuentes", faqInternetQ: "¿Necesito conexión a Internet?", faqInternetA: "No. GearTrack y este manual funcionan sin conexión; los datos permanecen en tu dispositivo.",
+        faqFeeQ: "¿Hay una cuota mensual o suscripción?", faqFeeA: "No. La aplicación funciona como un archivo HTML local, sin suscripción ni coste de servidor.",
+        faqDataQ: "¿Dónde se guardan mis datos?", faqDataA: "Sin un archivo vinculado, se guardan en localStorage del navegador actual. Con un archivo .json vinculado, los cambios se escriben allí automáticamente.",
+        faqBrowserQ: "¿Puedo ver mis datos en otro ordenador?", faqBrowserA: "El almacenamiento del navegador es específico del dispositivo y del navegador. Exporta una copia JSON o transfiere de forma segura tu archivo .json.",
+        footer: "GearTrack — Gestión sin conexión de inventario, alquileres y flota"
+      },
+      ru: {
+        pageTitle: "GearTrack — Руководство пользователя", back: "← Вернуться в GearTrack", print: "🖨️ Печать / PDF",
+        eyebrow: "Офлайн-руководство", title: "Руководство пользователя GearTrack", intro: "Управляйте инвентарём, транспортом, выдачами и арендой без подключения к Интернету.",
+        quickTitle: "Быстрый старт", quickText: "Дважды щёлкните index.html, чтобы запустить GearTrack. Установка и Интернет не требуются.",
+        quickBrowser: "По умолчанию записи хранятся в локальном хранилище браузера (localStorage).",
+        quickFile: "Для переносимого файла откройте Настройки и резервное копирование, создайте файл .json или откройте существующий.",
+        quickAuto: "После разрешения доступа изменения автоматически сохраняются в подключённый файл .json.",
+        quickTip: "Для подключения файла используйте современный настольный браузер с File System Access API, например Chrome или Edge.",
+        inventoryTitle: "Добавление инвентаря, оборудования и транспорта", inventoryIntro: "Выберите тип на экране инвентаря — появятся только соответствующие поля.",
+        vehicleFields: "Транспорт / Автопарк: марка, модель, госномер, серия регистрационного документа, шасси/VIN, пробег/состояние и дневная ставка.",
+        equipmentFields: "Оборудование / Устройство: название, марка, модель, серийный номер, состояние и дневная ставка.",
+        otherTypes: "Для инструмента/машины и других позиций укажите название, номер/описание и состояние, затем нажмите «Добавить в инвентарь».",
+        bookingTitle: "Выдачи / Аренда / Доставка", bookingIntro: "Создайте запись, выберите позицию и получателя, укажите даты выдачи и планового возврата.",
+        bookingConflict: "Нельзя назначить или сдать одну позицию двум людям на пересекающиеся даты; конфликт дат блокирует сохранение.",
+        bookingKm: "Поля пробега при выдаче и возврате отображаются только для транспорта. Для оборудования они скрыты.",
+        bookingPayment: "Укажите стоимость и полученный залог. Отслеживайте статус: доступно, выдано/арендовано, возвращено, на обслуживании или отменено.",
+        calendarTitle: "Календарь доступности (Tape Chart)", calendarIntro: "Таблица показывает каждую позицию по дням. Доступен просмотр на 14 или 30 дней.",
+        calendarEmpty: "Нажмите свободную дату, чтобы быстро создать выдачу или аренду для этой позиции.",
+        calendarBlock: "Нажмите цветной блок, чтобы открыть и изменить существующую запись.",
+        calendarColors: "Легенда различает аренду/выдачу, обслуживание, доступность и просроченный возврат.",
+        overdueTitle: "Просроченные возвраты и обслуживание", overdueText: "Счётчики просроченных возвратов и обслуживания на панели показывают записи, требующие внимания.",
+        overdueBadge: "Записи со статусом аренды/выдачи после плановой даты возврата отмечаются красным значком просрочки.",
+        maintenanceText: "Укажите обслуживание, сервис или неисправность в поле текущего состояния позиции; счётчик распознаёт эти слова.",
+        receiptTitle: "Акт (PDF) и электронная почта", receiptText: "Нажмите «Акт» в списке выдач/аренды, чтобы открыть документ передачи, выдачи и аренды.",
+        receiptPrint: "В окне печати выберите принтер или сохраните документ в формате PDF.",
+        receiptEmail: "Кнопка Email подготовит акт и откроет черновик в почтовом приложении с адресом клиента.",
+        receiptPopup: "Разрешите всплывающие окна для печати или подготовки письма; отправка выполняется в почтовом приложении устройства.",
+        backupTitle: "Резервная копия и экспорт в Excel (CSV)", backupText: "В настройках можно экспортировать данные в JSON или восстановить ранее созданную JSON-копию.",
+        backupCsv: "Экспорт CSV сохраняет инвентарь и записи выдачи/аренды в файле, совместимом с Excel.",
+        backupTemplates: "Стартовые шаблоны: автопарк, фото- и студийное оборудование, технический сервис и инструменты.",
+        backupAdvice: "Регулярно создавайте JSON-копии. Очистка данных браузера может удалить сохранённые в нём записи.",
+        faqTitle: "Часто задаваемые вопросы", faqInternetQ: "Нужен ли Интернет?", faqInternetA: "Нет. GearTrack и это руководство работают офлайн; данные остаются на вашем устройстве.",
+        faqFeeQ: "Есть ли ежемесячная плата или подписка?", faqFeeA: "Нет. Приложение работает как локальный HTML-файл без подписки и платы за сервер.",
+        faqDataQ: "Где сохраняются данные?", faqDataA: "Без подключённого файла они хранятся в localStorage текущего браузера. С подключённым файлом .json изменения автоматически записываются в него.",
+        faqBrowserQ: "Можно ли увидеть данные на другом компьютере?", faqBrowserA: "Хранилище браузера относится к конкретному устройству и браузеру. Экспортируйте JSON-копию или безопасно перенесите файл .json.",
+        footer: "GearTrack — Офлайн-учёт инвентаря, аренды и автопарка"
+      },
+      tr: {
+        pageTitle: "GearTrack — Kullanım Kılavuzu", back: "← GearTrack'e Dön", print: "🖨️ Yazdır / PDF",
+        eyebrow: "Çevrimdışı kullanım rehberi", title: "GearTrack Kullanım Kılavuzu", intro: "Envanterinizi, araç filonuzu, zimmetleri ve kiralamaları internet bağlantısı olmadan yönetin.",
+        quickTitle: "Hızlı Başlangıç", quickText: "GearTrack'i başlatmak için index.html dosyasına çift tıklayın. Kurulum veya internet bağlantısı gerekmez.",
+        quickBrowser: "Kayıtlar varsayılan olarak kullandığınız tarayıcının yerel hafızasında (localStorage) saklanır.",
+        quickFile: "Taşınabilir kayıt için Ayarlar & Yedek bölümünden yeni bir .json dosyası oluşturun veya mevcut dosyayı açın.",
+        quickAuto: "Dosya erişim izninden sonra değişiklikler bağlı .json dosyasına otomatik kaydedilir (Auto-Save).",
+        quickTip: "Dosyaya bağlanmak için Chrome veya Edge gibi File System Access API destekleyen güncel bir masaüstü tarayıcı kullanın.",
+        inventoryTitle: "Envanter / Ekipman & Araç Ekleme", inventoryIntro: "Envanter ekranında türü seçin; yalnızca o türe uygun alanlar gösterilir.",
+        vehicleFields: "Araç / Filo: marka, model, plaka, ruhsat seri no, şasi/VIN, mevcut KM/durum ve günlük ücret.",
+        equipmentFields: "Ekipman / Cihaz: ekipman adı, marka, model, seri numarası, mevcut durum ve günlük ücret.",
+        otherTypes: "Alet / Makine ve Diğer türlerinde ilgili ad, seri/detay ve durum bilgilerini girip Envantere Ekle'ye basın.",
+        bookingTitle: "Zimmet / Kiralama / Teslimat", bookingIntro: "Kayıt oluşturun, envanter kalemini ve teslim alan kişiyi seçin; çıkış ve planlanan iade tarihlerini girin.",
+        bookingConflict: "Aynı kalem aynı tarihlerde iki kişiye verilemez; tarih çakışması kaydın oluşturulmasını engeller.",
+        bookingKm: "Çıkış ve dönüş KM alanları yalnızca araçlarda görünür. Ekipman ve diğer türlerde araç KM alanları gösterilmez.",
+        bookingPayment: "Ücret ve alınan depozitoyu girin. Durumu Müsait, Kirada/Zimmette, İade Edildi, Bakımda veya İptal olarak takip edin.",
+        calendarTitle: "Müsaitlik Takvimi (Tape Chart)", calendarIntro: "Takvim envanter kalemlerini gün bazında gösterir; 14 veya 30 günlük görünüm seçebilirsiniz.",
+        calendarEmpty: "Boş bir tarihe tıklayarak o kalem ve gün için hızlıca zimmet/kiralama kaydı başlatın.",
+        calendarBlock: "Renkli bir kayda tıklayarak mevcut zimmet veya kiralamayı açıp düzenleyin.",
+        calendarColors: "Lejant; kirada/zimmette, bakımda, müsait ve geciken iade durumlarını ayırt eder.",
+        overdueTitle: "Geciken İadeler & Bakım Durumu", overdueText: "Dashboard'daki Geciken İadeler ve Bakımdakiler sayaçları takip edilmesi gereken kayıtları özetler.",
+        overdueBadge: "Planlanan iade tarihi geçtiği hâlde Kirada/Zimmette olan kayıtlar kırmızı gecikme rozetiyle işaretlenir.",
+        maintenanceText: "Envanterin Mevcut KM / Durum alanına bakım, servis veya arıza bilgisini yazın; sayaç bu ifadeleri algılar.",
+        receiptTitle: "Tutanak (PDF) & E-posta", receiptText: "Zimmet/kiralama listesindeki Tutanak düğmesi Teslim / Zimmet & Kiralama Tutanağı çıktısını açar.",
+        receiptPrint: "Yazdır penceresinde yazıcınızı seçin veya belgeyi PDF olarak kaydedin.",
+        receiptEmail: "E-posta düğmesi tutanağı hazırlar ve müşterinin adresiyle e-posta uygulamanızda ileti taslağı açar.",
+        receiptPopup: "Yazdırma veya e-posta için açılır pencerelere izin verin; e-posta gönderimini cihazınızdaki uygulamada tamamlarsınız.",
+        backupTitle: "Yedekleme & Excel (CSV) Dışa Aktarma", backupText: "Ayarlar & Yedek ekranında JSON yedeği alın veya önceki bir JSON yedeğini geri yükleyin.",
+        backupCsv: "CSV dışa aktarımı envanter ve zimmet/kiralama kayıtlarını Excel uyumlu dosyaya aktarır.",
+        backupTemplates: "Hızlı şablonlar: Araç Filosu, Kamera/Stüdyo Ekipmanları ve Teknik Servis/Alet Envanteri.",
+        backupAdvice: "Düzenli JSON yedeği alın. Tarayıcı hafızasını temizlemek o tarayıcıda saklanan verileri silebilir.",
+        faqTitle: "Sık Sorulan Sorular (SSS)", faqInternetQ: "İnternet gerekir mi?", faqInternetA: "Hayır. GearTrack ve bu kılavuz çevrimdışı çalışır; veriler cihazınızda kalır.",
+        faqFeeQ: "Aylık ücret veya abonelik var mı?", faqFeeA: "Hayır. Uygulama yerel HTML dosyası olarak çalışır; abonelik veya sunucu ücreti yoktur.",
+        faqDataQ: "Veriler nereye kaydolur?", faqDataA: "Dosya bağlı değilse mevcut tarayıcının localStorage alanına kaydolur. .json dosyasına bağlandıysa değişiklikler o dosyaya otomatik yazılır.",
+        faqBrowserQ: "Verilerimi başka bilgisayarda görebilir miyim?", faqBrowserA: "Tarayıcı hafızası cihaza ve tarayıcıya özeldir. JSON yedeği alın veya .json dosyanızı güvenli şekilde taşıyın.",
+        footer: "GearTrack — Çevrimdışı Envanter, Kiralama ve Filo Takibi"
+      }
+    };
+
+    function setLanguage(language) {
+      const selectedLanguage = TEXT[language] ? language : "tr";
+      document.documentElement.lang = selectedLanguage;
+      document.title = TEXT[selectedLanguage].pageTitle;
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const translation = TEXT[selectedLanguage][element.dataset.i18n];
+        if (translation) element.textContent = translation;
+      });
+      document.querySelectorAll(".lang-btn").forEach(button => {
+        const active = button.dataset.lang === selectedLanguage;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      try {
+        localStorage.setItem(MANUAL_LANGUAGE_KEY, selectedLanguage);
+        document.getElementById("storageNotice").textContent = "";
+      } catch (error) {
+        document.getElementById("storageNotice").textContent = error.message;
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(button => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+
+    let savedLanguage = "en";
+    try {
+      savedLanguage = localStorage.getItem(MANUAL_LANGUAGE_KEY) || "en";
+    } catch (error) {
+      document.getElementById("storageNotice").textContent = error.message;
+    }
+    setLanguage(savedLanguage);
+  </script>
+</body>
+</html>
